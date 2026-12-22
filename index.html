@@ -1045,7 +1045,138 @@
       gap: 10px;
     }
 
+    /* --- TRACKING DASHBOARD --- */
+    .dashboard-wrapper {
+      max-width: 960px;
+      width: 100%;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+
+    .dashboard-card {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-tile {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 14px;
+      text-align: center;
+    }
+
+    .stat-tile-val {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .stat-tile-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .history-table th {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 14px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .history-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      vertical-align: middle;
+    }
+
+    .history-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .status-pill.pass {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-pill.keep-going {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .battery-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .battery-chip.quant {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .battery-chip.nonverbal {
+      background: var(--accent-purple-light);
+      color: var(--accent-purple);
+    }
+
     @media (max-width: 900px) {
+      .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .test-layout {
         grid-template-columns: 1fr;
       }
@@ -1115,6 +1246,9 @@
         </div>
 
         <button id="start-btn" class="btn-primary">Start Quantitative / Math Test (45 Qs)</button>
+        <button type="button" id="open-dashboard-start-btn" class="btn-secondary" style="width:100%; margin-top:12px;">
+          &#128202; View Progress Tracking Dashboard (<span id="start-history-count">0</span>)
+        </button>
       </div>
     </section>
 
@@ -1190,6 +1324,11 @@
               <span>TAG Target: 97% (44/45)</span>
               <span>100%</span>
             </div>
+            <div style="width:100%; height:14px; background:#e2e8f0; border-radius:999px; overflow:hidden; position:relative;">
+              <div id="goal-fill" style="height:100%; width:0%; background:var(--primary); border-radius:999px; transition:width 0.4s ease;"></div>
+              <div style="position:absolute; top:0; bottom:0; left:97%; width:2px; background:#0f172a;"></div>
+            </div>
+          </div>
           <div class="breakdown-grid-3" id="breakdown-grid">
             <div class="breakdown-box">
               <div class="breakdown-title" id="sub-title-0">Sub-section 1</div>
@@ -1208,6 +1347,9 @@
           <div class="results-actions">
             <button type="button" class="btn-primary" id="retake-btn" style="width:auto; padding:14px 28px;">
               &#8635; Retake This Test (New Questions)
+            </button>
+            <button type="button" class="btn-secondary" id="open-dashboard-results-btn">
+              &#128202; Progress Dashboard
             </button>
             <button type="button" class="btn-secondary" id="choose-other-btn">
               Switch Battery / Tabs
@@ -1231,6 +1373,71 @@
         </div>
       </div>
     </section>
+
+    <!-- TRACKING DASHBOARD SCREEN -->
+    <section id="dashboard-screen" class="hidden">
+      <div class="dashboard-wrapper">
+        <div class="dashboard-card">
+          <div class="dashboard-header">
+            <div>
+              <div class="badge" style="margin-bottom:8px;">Session Progress Tracker</div>
+              <h2 style="font-size:1.7rem; font-weight:900; color:var(--text);">CogAT Score Dashboard</h2>
+              <p style="font-size:0.92rem; color:var(--text-muted); margin-top:4px;">Tracks every completed 45-question test against the <strong>97% TAG target (44/45)</strong>.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" id="export-csv-btn">&#11015; Export CSV</button>
+              <button type="button" class="btn-secondary" id="clear-history-btn" style="color:var(--danger); border-color:#fecaca;">Clear History</button>
+              <button type="button" class="btn-primary" id="dashboard-back-btn" style="width:auto; padding:10px 20px; font-size:0.94rem;">&#8592; Back to Tests</button>
+            </div>
+          </div>
+
+          <div class="dashboard-stats">
+            <div class="stat-tile">
+              <div class="stat-tile-val" id="dash-total-tests">0</div>
+              <div class="stat-tile-label">Tests Completed</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-val" id="dash-avg-pct">0.0%</div>
+              <div class="stat-tile-label">Average Score</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-val" id="dash-best-pct">0.0%</div>
+              <div class="stat-tile-label">Best Score</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-val" id="dash-tag-count" style="color:var(--success);">0</div>
+              <div class="stat-tile-label">Met 97% TAG Target</div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
+            <strong style="font-size:0.96rem;">Completed Test History</strong>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill dash-filter-pill active" data-dash-filter="all">All Tests</button>
+              <button type="button" class="filter-pill dash-filter-pill" data-dash-filter="quant">Quantitative / Math</button>
+              <button type="button" class="filter-pill dash-filter-pill" data-dash-filter="nonverbal">Nonverbal / Visual</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Date / Time</th>
+                  <th>Student</th>
+                  <th>Battery</th>
+                  <th>Score</th>
+                  <th>Percent</th>
+                  <th>TAG Goal (97%)</th>
+                  <th>Sub-Section Breakdown</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- SUBMIT CONFIRMATION MODAL -->
@@ -1245,9 +1452,429 @@
     </div>
   </div>
 
+  <!-- CLOUD SYNC (Shared Parent Dashboard) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "cogat-practice-app";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === "undefined") {
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        const resultsCol = collection(db, "artifacts", appId, "public", "data", "cogat_results");
+        onSnapshot(
+          resultsCol,
+          (snapshot) => {
+            const rows = [];
+            snapshot.forEach((docSnap) => {
+              rows.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (window.cogatSync && typeof window.cogatSync.onHistoryUpdate === "function") {
+              window.cogatSync.onHistoryUpdate(rows);
+            }
+          },
+          (err) => {
+            console.error("Cloud sync listener error:", err);
+          }
+        );
+      } catch (err) {
+        console.error("Cloud sync initialization error:", err);
+      }
+    }
+
+    window.cogatCloud = {
+      async saveResult(entry) {
+        if (!db || !currentUser) return;
+        try {
+          const resultsCol = collection(db, "artifacts", appId, "public", "data", "cogat_results");
+          await addDoc(resultsCol, {
+            ...entry,
+            createdAt: Date.now()
+          });
+        } catch (err) {
+          console.error("Error saving result to cloud:", err);
+        }
+      },
+      async clearAll() {
+        if (!db || !currentUser) return;
+        try {
+          const resultsCol = collection(db, "artifacts", appId, "public", "data", "cogat_results");
+          const snap = await getDocs(resultsCol);
+          const deletions = [];
+          snap.forEach((d) => {
+            deletions.push(deleteDoc(doc(db, "artifacts", appId, "public", "data", "cogat_results", d.id)));
+          });
+          await Promise.all(deletions);
+        } catch (err) {
+          console.error("Error clearing cloud results:", err);
+        }
+      }
+    };
+
+    initCloudSync();
+  </script>
+
   <script>
     (function () {
       "use strict";
+
+      /* =====================================================================
+         1–4. PROCEDURAL QUESTION GENERATORS (Quant & Nonverbal)
+      ===================================================================== */
+      function buildChoices(correctValue, distractors, formatFn) {
+        const used = new Set([String(correctValue)]);
+        const pool = [{ value: correctValue, isCorrect: true }];
+        for (const d of distractors) {
+          const key = String(d);
+          if (!used.has(key) && pool.length < 4) {
+            used.add(key);
+            pool.push({ value: d, isCorrect: false });
+          }
+        }
+        let bump = 1;
+        while (pool.length < 4) {
+          const fallback = typeof correctValue === "number" ? correctValue + bump : `${correctValue} (${bump})`;
+          if (!used.has(String(fallback))) {
+            used.add(String(fallback));
+            pool.push({ value: fallback, isCorrect: false });
+          }
+          bump++;
+        }
+        const shuffled = shuffle(pool);
+        return {
+          options: shuffled.map(item => ({ html: formatFn ? formatFn(item.value) : String(item.value) })),
+          answerIndex: shuffled.findIndex(item => item.isCorrect)
+        };
+      }
+
+      // --- QUANTITATIVE: Number Series ---
+      function genNumberSeries() {
+        const patternType = randInt(0, 3);
+        let seq = [];
+        let answer = 0;
+        let explanation = "";
+
+        if (patternType === 0) {
+          const start = randInt(2, 25);
+          const step = randInt(3, 12);
+          for (let i = 0; i < 5; i++) seq.push(start + i * step);
+          answer = start + 5 * step;
+          explanation = `Each number increases by ${step}. ${seq[4]} + ${step} = ${answer}.`;
+        } else if (patternType === 1) {
+          const step = randInt(3, 9);
+          const start = randInt(45, 95);
+          for (let i = 0; i < 5; i++) seq.push(start - i * step);
+          answer = start - 5 * step;
+          explanation = `Each number decreases by ${step}. ${seq[4]} − ${step} = ${answer}.`;
+        } else if (patternType === 2) {
+          const a = randInt(2, 8);
+          const b = randInt(2, 6);
+          const start = randInt(3, 15);
+          seq.push(start);
+          for (let i = 1; i < 5; i++) seq.push(seq[i - 1] + (i % 2 === 1 ? a : b));
+          answer = seq[4] + a;
+          explanation = `The pattern alternates +${a}, +${b}. So ${seq[4]} + ${a} = ${answer}.`;
+        } else {
+          const start = randInt(2, 5);
+          seq.push(start);
+          let inc = randInt(2, 4);
+          for (let i = 1; i < 5; i++) {
+            seq.push(seq[i - 1] + inc);
+            inc += 2;
+          }
+          answer = seq[4] + inc;
+          explanation = `The amount added grows by 2 each time. Adding ${inc} gives ${seq[4]} + ${inc} = ${answer}.`;
+        }
+
+        const { options, answerIndex } = buildChoices(answer, [answer + 2, answer - 2, answer + 4, answer - 1, answer + 1]);
+        return {
+          category: "Quantitative",
+          subtype: "Number Series",
+          prompt: "Look at the pattern in the number series. Which number comes next?",
+          stimulusHtml: `<div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; align-items:center;">
+            ${seq.map(n => `<span style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 16px;">${n}</span>`).join("")}
+            <span style="background:#eff6ff; border:2px dashed #2563eb; color:#2563eb; border-radius:10px; padding:10px 18px;">?</span>
+          </div>`,
+          options,
+          answerIndex,
+          explanation
+        };
+      }
+
+      // --- QUANTITATIVE: Number Analogies ---
+      function genNumberAnalogy() {
+        const ruleType = randInt(0, 3);
+        const makePair = (x) => {
+          if (ruleType === 0) return [x, x * 2 + 1];
+          if (ruleType === 1) return [x, x * 3];
+          if (ruleType === 2) return [x, x + 7];
+          return [x, x * 2 - 2];
+        };
+        const ruleText = [
+          "multiply by 2, then add 1",
+          "multiply by 3",
+          "add 7",
+          "multiply by 2, then subtract 2"
+        ][ruleType];
+
+        const [a1, a2] = makePair(randInt(3, 9));
+        const [b1, b2] = makePair(randInt(4, 12));
+        const [c1, answer] = makePair(randInt(5, 14));
+
+        const { options, answerIndex } = buildChoices(answer, [answer + 1, answer - 1, answer + 2, answer + 3, answer - 3]);
+        return {
+          category: "Quantitative",
+          subtype: "Number Analogies",
+          prompt: "Find the rule linking the first two pairs, then apply it to the third pair.",
+          stimulusHtml: `<div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center; align-items:center; font-size:1.25rem;">
+            <span style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px;">[${a1} &rarr; ${a2}]</span>
+            <span style="background:#fff; border:2px solid #cbd5e1; border-radius:10px; padding:10px 14px;">[${b1} &rarr; ${b2}]</span>
+            <span style="background:#eff6ff; border:2px solid #2563eb; border-radius:10px; padding:10px 14px;">[${c1} &rarr; <strong style="color:#2563eb;">?</strong>]</span>
+          </div>`,
+          options,
+          answerIndex,
+          explanation: `The rule is: ${ruleText}. Applying it to ${c1} gives ${answer}.`
+        };
+      }
+
+      // --- QUANTITATIVE: Number Puzzles ---
+      function genNumberPuzzle() {
+        const type = randInt(0, 2);
+        let equation = "";
+        let answer = 0;
+        let explanation = "";
+
+        if (type === 0) {
+          const leftA = randInt(10, 35);
+          const leftB = randInt(5, 25);
+          const rightA = randInt(8, 30);
+          answer = leftA + leftB - rightA;
+          equation = `${leftA} + ${leftB} = ${rightA} + ?`;
+          explanation = `Both sides must equal ${leftA + leftB}. ${leftA + leftB} − ${rightA} = ${answer}.`;
+        } else if (type === 1) {
+          const factor = randInt(3, 9);
+          const mult = randInt(2, 8);
+          const bonus = randInt(2, 12);
+          answer = factor * mult + bonus;
+          equation = `(${factor} &times; ${mult}) + ${bonus} = ?`;
+          explanation = `Multiply first: ${factor} × ${mult} = ${factor * mult}. Then add ${bonus} to get ${answer}.`;
+        } else {
+          const x = randInt(4, 15);
+          const add = randInt(3, 10);
+          const total = x * 2 + add;
+          answer = x;
+          equation = `2 &times; ? + ${add} = ${total}`;
+          explanation = `Subtract ${add} from ${total} to get ${x * 2}, then divide by 2 to get ${answer}.`;
+        }
+
+        const { options, answerIndex } = buildChoices(answer, [answer + 1, answer - 1, answer + 2, answer - 2, answer + 5]);
+        return {
+          category: "Quantitative",
+          subtype: "Number Puzzles",
+          prompt: "Which number replaces the question mark (?) to make the equation true?",
+          stimulusHtml: `<div style="background:#fff; border:2px solid #cbd5e1; border-radius:12px; padding:14px 24px; font-size:1.55rem;">${equation}</div>`,
+          options,
+          answerIndex,
+          explanation
+        };
+      }
+
+      // --- SVG Helper for Nonverbal Shapes ---
+      function renderShapeSvg(shape, color, size = 48, rotate = 0, filled = true) {
+        const fill = filled ? color : "none";
+        const stroke = color;
+        let inner = "";
+        if (shape === "circle") inner = `<circle cx="30" cy="30" r="18" fill="${fill}" stroke="${stroke}" stroke-width="4"/>`;
+        else if (shape === "square") inner = `<rect x="13" y="13" width="34" height="34" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="4"/>`;
+        else if (shape === "triangle") inner = `<polygon points="30,10 50,48 10,48" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>`;
+        else if (shape === "diamond") inner = `<polygon points="30,8 50,30 30,52 10,30" fill="${fill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>`;
+        else inner = `<polygon points="30,8 37,22 52,24 41,35 44,50 30,43 16,50 19,35 8,24 23,22" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 60 60" style="display:block;"><g transform="rotate(${rotate} 30 30)">${inner}</g></svg>`;
+      }
+
+      const NV_SHAPES = ["circle", "square", "triangle", "diamond", "star"];
+      const NV_COLORS = ["#2563eb", "#dc2626", "#059669", "#7c3aed", "#d97706"];
+
+      // --- NONVERBAL: Figure Matrices ---
+      function genFigureMatrix() {
+        const shapes = shuffle(NV_SHAPES);
+        const colors = shuffle(NV_COLORS);
+        const s1 = shapes[0], s2 = shapes[1];
+        const c1 = colors[0], c2 = colors[1];
+        const fillTop = rand() > 0.5;
+        const fillBot = !fillTop;
+
+        const cell = (html, highlight = false) =>
+          `<div style="width:74px; height:74px; border-radius:12px; border:2px ${highlight ? "dashed #7c3aed" : "solid #cbd5e1"}; background:${highlight ? "#f5f3ff" : "#fff"}; display:flex; align-items:center; justify-content:center;">${html}</div>`;
+
+        const correctSpec = { s: s2, c: c2, f: fillBot };
+        const key = (spec) => `${spec.s}-${spec.c}-${spec.f}`;
+        const distractors = [
+          { s: s1, c: c2, f: fillBot },
+          { s: s2, c: c1, f: fillBot },
+          { s: s2, c: c2, f: fillTop }
+        ];
+        const pool = shuffle([{ spec: correctSpec, ok: true }, ...distractors.map(d => ({ spec: d, ok: false }))]);
+        const answerIndex = pool.findIndex(p => p.ok);
+
+        return {
+          category: "Nonverbal",
+          subtype: "Figure Matrices",
+          prompt: "Look at how the top shapes relate. Which shape completes the bottom row?",
+          stimulusHtml: `<div style="display:grid; grid-template-columns:repeat(2,74px); gap:10px;">
+            ${cell(renderShapeSvg(s1, c1, 48, 0, fillTop))}
+            ${cell(renderShapeSvg(s2, c1, 48, 0, fillTop))}
+            ${cell(renderShapeSvg(s1, c2, 48, 0, fillBot))}
+            ${cell(`<span style="font-size:1.6rem; color:#7c3aed;">?</span>`, true)}
+          </div>`,
+          options: pool.map(p => ({ html: renderShapeSvg(p.spec.s, p.spec.c, 42, 0, p.spec.f) })),
+          answerIndex,
+          explanation: `Going left to right keeps the color and fill style the same while changing the shape from ${s1} to ${s2}.`
+        };
+      }
+
+      // --- NONVERBAL: Figure Classification (Odd One Out) ---
+      function genFigureClassification() {
+        const shapes = shuffle(NV_SHAPES);
+        const colors = shuffle(NV_COLORS);
+        const baseColor = colors[0];
+        const oddColor = colors[1];
+        const baseShape = shapes[0];
+        const oddShape = shapes[1];
+
+        const mode = randInt(0, 1);
+        let group, oddOne, explanation;
+        if (mode === 0) {
+          group = [
+            renderShapeSvg(shapes[0], baseColor, 46, 0, true),
+            renderShapeSvg(shapes[1], baseColor, 46, 0, true),
+            renderShapeSvg(shapes[2], baseColor, 46, 0, true)
+          ];
+          oddOne = { s: shapes[3], c: oddColor, f: true };
+          explanation = "The first three shapes are all the same color; the correct choice is a different color.";
+        } else {
+          group = [
+            renderShapeSvg(baseShape, colors[0], 46, 0, true),
+            renderShapeSvg(baseShape, colors[1], 46, 0, true),
+            renderShapeSvg(baseShape, colors[2], 46, 0, true)
+          ];
+          oddOne = { s: oddShape, c: colors[3], f: true };
+          explanation = `All three given figures are ${baseShape}s. The correct answer is the only ${oddShape}.`;
+        }
+
+        const distractors = mode === 0
+          ? [
+              { s: shapes[3], c: baseColor, f: true },
+              { s: shapes[4], c: baseColor, f: true },
+              { s: shapes[0], c: baseColor, f: true }
+            ]
+          : [
+              { s: baseShape, c: colors[3], f: true },
+              { s: baseShape, c: colors[4], f: true },
+              { s: baseShape, c: colors[0], f: true }
+            ];
+
+        const pool = shuffle([{ spec: oddOne, ok: true }, ...distractors.map(d => ({ spec: d, ok: false }))]);
+        return {
+          category: "Nonverbal",
+          subtype: "Figure Classification",
+          prompt: "The three figures in the box share a rule. Which choice does NOT belong?",
+          stimulusHtml: `<div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
+            ${group.map(g => `<div style="background:#fff; border:2px solid #cbd5e1; border-radius:12px; padding:10px;">${g}</div>`).join("")}
+          </div>`,
+          options: pool.map(p => ({ html: renderShapeSvg(p.spec.s, p.spec.c, 42, 0, p.spec.f) })),
+          answerIndex: pool.findIndex(p => p.ok),
+          explanation
+        };
+      }
+
+      // --- NONVERBAL: Paper Folding ---
+      function genPaperFolding() {
+        const cornerIdx = randInt(0, 3);
+        const cornerNames = ["top-left", "top-right", "bottom-left", "bottom-right"];
+        const holeCoords = [
+          { x: 18, y: 18 },
+          { x: 42, y: 18 },
+          { x: 18, y: 42 },
+          { x: 42, y: 42 }
+        ];
+        const drawSheet = (pts) => `
+          <svg width="58" height="58" viewBox="0 0 60 60" style="display:block;">
+            <rect x="6" y="6" width="48" height="48" rx="4" fill="#fff" stroke="#64748b" stroke-width="2.5"/>
+            <line x1="30" y1="6" x2="30" y2="54" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1.5"/>
+            <line x1="6" y1="30" x2="54" y2="30" stroke="#cbd5e1" stroke-dasharray="3 3" stroke-width="1.5"/>
+            ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#2563eb"/>`).join("")}
+          </svg>`;
+
+        const mirrorH = (p) => ({ x: 60 - p.x, y: p.y });
+        const mirrorV = (p) => ({ x: p.x, y: 60 - p.y });
+        const p0 = holeCoords[cornerIdx];
+        const correctPts = [p0, mirrorH(p0), mirrorV(p0), mirrorV(mirrorH(p0))];
+        const wrong1 = [p0, mirrorH(p0)];
+        const wrong2 = [p0, mirrorV(p0)];
+        const wrong3 = [{ x: 30, y: 30 }, p0];
+
+        const pool = shuffle([
+          { pts: correctPts, ok: true },
+          { pts: wrong1, ok: false },
+          { pts: wrong2, ok: false },
+          { pts: wrong3, ok: false }
+        ]);
+
+        return {
+          category: "Nonverbal",
+          subtype: "Paper Folding",
+          prompt: "A square paper is folded in half vertically, then horizontally, and a hole is punched. What does it look like unfolded?",
+          stimulusHtml: `<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center;">
+            <div style="text-align:center; font-size:0.78rem; color:#64748b;">
+              <div style="background:#fff; border:2px solid #cbd5e1; border-radius:8px; padding:6px;">
+                <svg width="46" height="46" viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/><line x1="30" y1="6" x2="30" y2="54" stroke="#2563eb" stroke-dasharray="4 3" stroke-width="2"/></svg>
+              </div>
+              Fold 1
+            </div>
+            <span style="font-size:1.3rem;">&rarr;</span>
+            <div style="text-align:center; font-size:0.78rem; color:#64748b;">
+              <div style="background:#fff; border:2px solid #cbd5e1; border-radius:8px; padding:6px;">
+                <svg width="46" height="46" viewBox="0 0 60 60"><rect x="6" y="6" width="48" height="48" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/><line x1="6" y1="30" x2="54" y2="30" stroke="#2563eb" stroke-dasharray="4 3" stroke-width="2"/></svg>
+              </div>
+              Fold 2
+            </div>
+            <span style="font-size:1.3rem;">&rarr;</span>
+            <div style="text-align:center; font-size:0.78rem; color:#64748b;">
+              <div style="background:#fff; border:2px solid #7c3aed; border-radius:8px; padding:6px;">
+                <svg width="46" height="46" viewBox="0 0 60 60"><rect x="12" y="12" width="36" height="36" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="3"/><circle cx="${p0.x}" cy="${p0.y}" r="5" fill="#2563eb"/></svg>
+              </div>
+              Punch (${cornerNames[cornerIdx]})
+            </div>
+          </div>`,
+          options: pool.map(p => ({ html: drawSheet(p.pts) })),
+          answerIndex: pool.findIndex(p => p.ok),
+          explanation: "Folding the paper in half twice creates 4 layers. One punch goes through all 4 layers, creating 4 symmetric holes when unfolded."
+        };
+      }
 
       /* =====================================================================
          5. TEST SESSION BUILDER (45 Questions per Dedicated Battery)
@@ -1282,18 +1909,32 @@
         currentIndex: 0,
         remainingSeconds: 3600,
         timerId: null,
-        reviewFilter: "missed"
+        reviewFilter: "missed",
+        history: [],
+        dashboardFilter: "all"
       };
 
       const el = {
         startScreen: document.getElementById("start-screen"),
         testScreen: document.getElementById("test-screen"),
         resultsScreen: document.getElementById("results-screen"),
+        dashboardScreen: document.getElementById("dashboard-screen"),
         tabQuant: document.getElementById("tab-quant"),
         tabNonverbal: document.getElementById("tab-nonverbal"),
         previewQDesc: document.getElementById("preview-q-desc"),
         nameInput: document.getElementById("student-name-input"),
         startBtn: document.getElementById("start-btn"),
+        openDashboardStartBtn: document.getElementById("open-dashboard-start-btn"),
+        startHistoryCount: document.getElementById("start-history-count"),
+        openDashboardResultsBtn: document.getElementById("open-dashboard-results-btn"),
+        dashboardBackBtn: document.getElementById("dashboard-back-btn"),
+        exportCsvBtn: document.getElementById("export-csv-btn"),
+        clearHistoryBtn: document.getElementById("clear-history-btn"),
+        dashTotalTests: document.getElementById("dash-total-tests"),
+        dashAvgPct: document.getElementById("dash-avg-pct"),
+        dashBestPct: document.getElementById("dash-best-pct"),
+        dashTagCount: document.getElementById("dash-tag-count"),
+        dashboardTbody: document.getElementById("dashboard-tbody"),
         switchTestTopBtn: document.getElementById("switch-test-top-btn"),
         topbarTitle: document.getElementById("topbar-student-title"),
         answeredPill: document.getElementById("answered-pill"),
@@ -1359,8 +2000,86 @@
         }
         el.testScreen.classList.add("hidden");
         el.resultsScreen.classList.add("hidden");
+        el.dashboardScreen.classList.add("hidden");
         el.submitModal.classList.add("hidden");
         el.startScreen.classList.remove("hidden");
+      }
+
+      function openDashboard() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+        el.startScreen.classList.add("hidden");
+        el.testScreen.classList.add("hidden");
+        el.resultsScreen.classList.add("hidden");
+        el.submitModal.classList.add("hidden");
+        el.dashboardScreen.classList.remove("hidden");
+        renderDashboard();
+      }
+
+      function renderDashboard() {
+        el.startHistoryCount.textContent = String(state.history.length);
+        const filtered = state.history.filter(row => {
+          if (state.dashboardFilter === "quant") return row.battery === "quant";
+          if (state.dashboardFilter === "nonverbal") return row.battery === "nonverbal";
+          return true;
+        });
+
+        const total = filtered.length;
+        el.dashTotalTests.textContent = String(total);
+        if (total === 0) {
+          el.dashAvgPct.textContent = "0.0%";
+          el.dashBestPct.textContent = "0.0%";
+          el.dashTagCount.textContent = "0";
+          el.dashboardTbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-muted); font-weight:700;">No completed tests yet. Finish a 45-question test to see it tracked here!</td></tr>`;
+          return;
+        }
+
+        const avg = filtered.reduce((sum, r) => sum + r.pct, 0) / total;
+        const best = Math.max(...filtered.map(r => r.pct));
+        const tagMet = filtered.filter(r => r.pct >= 97).length;
+
+        el.dashAvgPct.textContent = avg.toFixed(1) + "%";
+        el.dashBestPct.textContent = best.toFixed(1) + "%";
+        el.dashTagCount.textContent = String(tagMet);
+
+        el.dashboardTbody.innerHTML = filtered.map(r => `
+          <tr>
+            <td style="white-space:nowrap; font-size:0.84rem; color:var(--text-muted);">${r.timestamp}</td>
+            <td><strong>${r.student}</strong></td>
+            <td><span class="battery-chip ${r.battery}">${r.battery === "quant" ? "Quantitative / Math" : "Nonverbal / Visual"}</span></td>
+            <td>${r.correct} / 45</td>
+            <td style="font-weight:800; color:${r.pct >= 97 ? "var(--success)" : "var(--text)"};">${r.pct.toFixed(1)}%</td>
+            <td><span class="status-pill ${r.pct >= 97 ? "pass" : "keep-going"}">${r.pct >= 97 ? "TAG Met" : "Keep Practicing"}</span></td>
+            <td style="font-size:0.82rem; color:var(--text-muted);">${r.breakdownText}</td>
+          </tr>
+        `).join("");
+      }
+
+      function exportHistoryCsv() {
+        if (state.history.length === 0) return;
+        const header = ["Date/Time", "Student", "Battery", "Correct", "Total", "Percent", "TAG Goal Met", "Sub-Sections"];
+        const rows = state.history.map(r => [
+          `"${r.timestamp}"`,
+          `"${r.student.replace(/"/g, '""')}"`,
+          r.battery === "quant" ? "Quantitative / Math" : "Nonverbal / Visual",
+          r.correct,
+          45,
+          r.pct.toFixed(1) + "%",
+          r.pct >= 97 ? "Yes" : "No",
+          `"${r.breakdownText}"`
+        ].join(","));
+        const csv = [header.join(","), ...rows].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "cogat_practice_results.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
       }
 
       let rngState = Date.now() >>> 0;
@@ -1604,6 +2323,24 @@
           scoreEls[i].textContent = `${st.correct} / ${st.total} (${sPct}%)`;
         });
 
+        // Record completed attempt in the Progress Tracking Dashboard
+        const breakdownText = subtypes
+          .map(sub => `${sub.replace("Number ", "").replace("Figure ", "")}: ${subStats[sub].correct}/${subStats[sub].total}`)
+          .join(" • ");
+        const resultEntry = {
+          timestamp: new Date().toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }),
+          student: state.studentName || "Student",
+          battery: state.battery,
+          correct: totalCorrect,
+          pct,
+          breakdownText
+        };
+        state.history.unshift(resultEntry);
+        el.startHistoryCount.textContent = String(state.history.length);
+        if (window.cogatCloud && typeof window.cogatCloud.saveResult === "function") {
+          window.cogatCloud.saveResult(resultEntry);
+        }
+
         el.reviewSection.classList.add("hidden");
         el.toggleReviewBtn.textContent = "Show Answer Review";
         state.reviewFilter = "missed";
@@ -1670,6 +2407,36 @@
       el.retakeBtn.addEventListener("click", startNewSession);
       el.switchTestTopBtn.addEventListener("click", returnToTabsScreen);
       el.chooseOtherBtn.addEventListener("click", returnToTabsScreen);
+      el.openDashboardStartBtn.addEventListener("click", openDashboard);
+      el.openDashboardResultsBtn.addEventListener("click", openDashboard);
+      el.dashboardBackBtn.addEventListener("click", returnToTabsScreen);
+      el.exportCsvBtn.addEventListener("click", exportHistoryCsv);
+      el.clearHistoryBtn.addEventListener("click", () => {
+        state.history = [];
+        renderDashboard();
+        if (window.cogatCloud && typeof window.cogatCloud.clearAll === "function") {
+          window.cogatCloud.clearAll();
+        }
+      });
+
+      window.cogatSync = {
+        onHistoryUpdate(rows) {
+          state.history = rows;
+          el.startHistoryCount.textContent = String(state.history.length);
+          if (!el.dashboardScreen.classList.contains("hidden")) {
+            renderDashboard();
+          }
+        }
+      };
+
+      document.querySelectorAll(".dash-filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".dash-filter-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          state.dashboardFilter = pill.dataset.dashFilter;
+          renderDashboard();
+        });
+      });
 
       el.prevBtn.addEventListener("click", () => {
         if (state.currentIndex > 0) {
