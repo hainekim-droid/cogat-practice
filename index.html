@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4th Grade CogAT Practice Test — Quantitative &amp; Nonverbal</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent-purple: #7c3aed;
+      --accent-purple-light: #f5f3ff;
+      --success: #059669;
+      --success-hover: #047857;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top left, #e0e7ff 0%, #f1f5f9 45%, #f8fafc 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* --- BUTTONS --- */
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-success {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--success);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 13px 20px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      transition: all 0.15s ease;
+    }
+    .btn-success:hover {
+      background: var(--success-hover);
+      transform: translateY(-1px);
+    }
+
+    /* --- START SCREEN --- */
+    .start-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 40px 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .start-title {
+      font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .start-subtitle {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .rule-box {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .rule-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .rule-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .name-field {
+      margin-bottom: 18px;
+    }
+
+    .name-field label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .name-field input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .name-field input:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .tips-list {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      color: #92400e;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* Prominent Battery Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: #eef2f6;
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 14px 12px;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn span.tab-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+
+    .tab-btn.nonverbal-tab.active {
+      color: var(--accent-purple);
+      border-color: var(--accent-purple);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.12);
+    }
+
+    /* --- TOPBAR (TEST SCREEN) --- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .progress-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text);
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timer-box.warning {
+      background: var(--warning);
+    }
+
+    .timer-box.critical {
+      background: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.78; }
+    }
+
+    /* --- TEST LAYOUT --- */
+    .test-layout {
+      max-width: 1220px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px 32px;
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 28px 30px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-number-badge {
+      background: var(--text);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .q-cat-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .q-cat-badge.nonverbal {
+      background: var(--accent-purple-light);
+      color: var(--accent-purple);
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .flag-btn:hover {
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: #b45309;
+    }
+
+    .q-prompt {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .q-stimulus {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      min-height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    /* --- OPTIONS GRID --- */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #eef2f6;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      transition: all 0.15s;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-content {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* --- NAVIGATOR SIDEBAR --- */
+    .navigator-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .nav-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .nav-dot {
+      height: 36px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .nav-dot:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .nav-dot.answered {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+
+    .nav-dot.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: #b45309;
+    }
+
+    .nav-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+    }
+    .legend-swatch.cur { background: var(--primary); border-color: var(--primary); }
+    .legend-swatch.ans { background: #dbeafe; border-color: #93c5fd; }
+    .legend-swatch.flg { background: var(--warning-bg); border-color: var(--warning); }
+
+    /* --- RESULTS SCREEN --- */
+    .results-wrapper {
+      max-width: 900px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 16px 40px;
+    }
+
+    .results-card {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 36px 32px;
+      margin-bottom: 24px;
+    }
+
+    .results-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .student-tag {
+      display: inline-block;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .score-hero {
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .score-pct {
+      font-size: clamp(3rem, 7vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .target-banner {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .target-banner.pass {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1.5px solid #a7f3d0;
+    }
+
+    .target-banner.keep-going {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1.5px solid #bfdbfe;
+    }
+
+    .goal-bar-wrap {
+      margin-bottom: 24px;
+    }
+
+    .goal-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .breakdown-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hidden utility */
+    .hidden {
+      display: none !important;
+    }
+
+    /* --- START SCREEN --- */
+    .start-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .start-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 36px 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .start-title {
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .start-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    /* Prominent Battery Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      background: var(--surface-alt);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 13px 12px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+
+    .tab-btn span.tab-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn.nonverbal-tab.active {
+      color: #7e22ce;
+      border-color: #7e22ce;
+    }
+
+    .breakdown-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .breakdown-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .breakdown-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .breakdown-score {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .results-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .review-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .filter-pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #ffffff;
+    }
+
+    .review-item {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-item.correct {
+      border-left: 5px solid var(--success);
+    }
+
+    .review-item.incorrect {
+      border-left: 5px solid var(--danger);
+    }
+
+    .review-answers {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .ans-chip {
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .ans-chip.good {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: #a7f3d0;
+    }
+
+    .ans-chip.bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .explanation-box {
+      background: var(--primary-light);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+      line-height: 1.45;
+    }
+
+    /* Custom Modal (No alert/confirm!) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .test-layout {
+        grid-template-columns: 1fr;
+      }
+      .navigator-card {
+        position: static;
+      }
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .rules-grid, .breakdown-grid, .breakdown-grid-3, .tab-bar {
+        grid-template-columns: 1fr;
+      }
+      .start-card, .question-card, .results-card {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- START SCREEN -->
+    <section id="start-screen" class="start-wrapper">
+      <div class="start-card">
+        <div class="badge">4th Grade TAG Prep • Offline Ready</div>
+        <h1 class="start-title">CogAT Practice Test</h1>
+        <p class="start-subtitle">
+          Choose a test battery below. Each battery is a dedicated, full-length <strong>45-question practice exam</strong> with a <strong>60-minute timer</strong>. Every retake generates a completely fresh batch of questions.
+        </p>
+
+        <!-- Two Prominent Battery Tabs -->
+        <div class="tab-bar" role="tablist" aria-label="Select CogAT Test Battery">
+          <button type="button" class="tab-btn active" id="tab-quant" role="tab" aria-selected="true" data-battery="quant">
+            <span>&#128290; Quantitative / Math</span>
+            <span class="tab-sub">45 Questions &bull; 60 Minutes</span>
+          </button>
+          <button type="button" class="tab-btn nonverbal-tab" id="tab-nonverbal" role="tab" aria-selected="false" data-battery="nonverbal">
+            <span>&#128311; Nonverbal / Visual</span>
+            <span class="tab-sub">45 Questions &bull; 60 Minutes</span>
+          </button>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-box">
+            <div class="rule-val" id="preview-q-count">45</div>
+            <div class="rule-label" id="preview-q-desc">15 Series • 15 Analogies • 15 Puzzles</div>
+          </div>
+          <div class="rule-box">
+            <div class="rule-val">60:00</div>
+            <div class="rule-label">Time Limit (Auto-Submits)</div>
+          </div>
+          <div class="rule-box">
+            <div class="rule-val">97%</div>
+            <div class="rule-label">TAG Target (44 / 45)</div>
+          </div>
+        </div>
+
+        <div class="name-field">
+          <label for="student-name-input">Student Name (Optional)</label>
+          <input id="student-name-input" type="text" placeholder="Enter student name..." maxlength="40" />
+        </div>
+
+        <div class="tips-list">
+          <strong>How it works:</strong> No answers or hints are shown during the test. Every question has four choices (A, B, C, D) with only one correct answer. You can move freely using <strong>Previous / Next</strong>, the number grid, or Chromebook keyboard shortcuts (<strong>A–D</strong> to answer, <strong>← / →</strong> to move, <strong>F</strong> to flag).
+        </div>
+
+        <button id="start-btn" class="btn-primary">Start Quantitative / Math Test (45 Qs)</button>
+      </div>
+    </section>
+
+    <!-- TEST SCREEN -->
+    <section id="test-screen" class="hidden">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-secondary" id="switch-test-top-btn" style="padding:6px 12px; font-size:0.82rem;">&#8592; Choose Test</button>
+          <div class="topbar-title" id="topbar-student-title">4th Grade CogAT Practice</div>
+          <div class="progress-pill" id="answered-pill">0 / 45 Answered</div>
+        </div>
+        <div class="timer-box" id="timer-box" aria-live="polite">
+          <span>&#9201;</span>
+          <span id="timer-display">60:00</span>
+        </div>
+      </header>
+
+      <main class="test-layout">
+        <div class="question-card">
+          <div class="q-header">
+            <div class="q-meta">
+              <span class="q-number-badge" id="q-number-badge">Question 1 of 45</span>
+              <span class="q-cat-badge" id="q-cat-badge">Quantitative • Number Series</span>
+            </div>
+            <button type="button" class="flag-btn" id="flag-btn">
+              <span>&#9873;</span>
+              <span id="flag-btn-label">Flag for Review</span>
+            </button>
+          </div>
+
+          <h2 class="q-prompt" id="q-prompt"></h2>
+          <div class="q-stimulus" id="q-stimulus"></div>
+          <div class="options-grid" id="options-grid"></div>
+
+          <div class="q-footer">
+            <button type="button" class="btn-secondary" id="prev-btn">&larr; Previous</button>
+            <div class="kbd-hint">Keys: A–D select &bull; &larr;/&rarr; navigate &bull; F flag</div>
+            <button type="button" class="btn-primary" id="next-btn" style="width:auto; padding:10px 22px; font-size:0.95rem;">Next &rarr;</button>
+          </div>
+        </div>
+
+        <aside class="navigator-card">
+          <div class="nav-title">
+            <span>Question Navigator</span>
+            <span id="seed-label" style="font-size:0.75rem; color:var(--text-muted); font-weight:600;">Set #1</span>
+          </div>
+          <div class="nav-grid" id="nav-grid"></div>
+          <div class="nav-legend">
+            <span class="legend-item"><span class="legend-swatch cur"></span>Current</span>
+            <span class="legend-item"><span class="legend-swatch ans"></span>Answered</span>
+            <span class="legend-item"><span class="legend-swatch"></span>Blank</span>
+            <span class="legend-item"><span class="legend-swatch flg"></span>Flagged</span>
+          </div>
+          <button type="button" class="btn-success" id="submit-btn" style="width:100%;">Submit Test</button>
+        </aside>
+      </main>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results-screen" class="hidden">
+      <div class="results-wrapper">
+        <div class="results-card">
+          <div class="results-header">
+            <div class="student-tag" id="results-student-tag">Practice Test Results</div>
+            <div class="score-hero" id="results-score-hero">0 out of 45 questions correct</div>
+            <div class="score-pct" id="results-score-pct">0.0%</div>
+            <div id="results-target-banner" class="target-banner keep-going"></div>
+          </div>
+
+          <div class="goal-bar-wrap">
+            <div class="goal-bar-labels">
+              <span>0%</span>
+              <span>TAG Target: 97% (44/45)</span>
+              <span>100%</span>
+            </div>
+          <div class="breakdown-grid-3" id="breakdown-grid">
+            <div class="breakdown-box">
+              <div class="breakdown-title" id="sub-title-0">Sub-section 1</div>
+              <div class="breakdown-score" id="sub-score-0">0 / 15 (0%)</div>
+            </div>
+            <div class="breakdown-box">
+              <div class="breakdown-title" id="sub-title-1">Sub-section 2</div>
+              <div class="breakdown-score" id="sub-score-1">0 / 15 (0%)</div>
+            </div>
+            <div class="breakdown-box">
+              <div class="breakdown-title" id="sub-title-2">Sub-section 3</div>
+              <div class="breakdown-score" id="sub-score-2">0 / 15 (0%)</div>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn-primary" id="retake-btn" style="width:auto; padding:14px 28px;">
+              &#8635; Retake This Test (New Questions)
+            </button>
+            <button type="button" class="btn-secondary" id="choose-other-btn">
+              Switch Battery / Tabs
+            </button>
+            <button type="button" class="btn-secondary" id="toggle-review-btn">
+              Show Answer Review
+            </button>
+          </div>
+        </div>
+
+        <div id="review-section" class="hidden">
+          <div class="review-controls">
+            <h3 style="font-size:1.2rem; font-weight:800;">Question-by-Question Review</h3>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill active" data-filter="missed">Missed Only</button>
+              <button type="button" class="filter-pill" data-filter="all">All 45 Questions</button>
+              <button type="button" class="filter-pill" data-filter="correct">Correct Only</button>
+            </div>
+          </div>
+          <div id="review-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div id="submit-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title">Ready to submit your test?</div>
+      <div class="modal-text" id="submit-modal-text"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="modal-cancel-btn">Keep Working</button>
+        <button type="button" class="btn-success" id="modal-confirm-btn">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         5. TEST SESSION BUILDER (45 Questions per Dedicated Battery)
+      ===================================================================== */
+      function generateTestQuestions(battery, seed) {
+        seedRng(seed);
+        if (battery === "quant") {
+          const list = [];
+          for (let i = 0; i < 15; i++) list.push(genNumberSeries());
+          for (let i = 0; i < 15; i++) list.push(genNumberAnalogy());
+          for (let i = 0; i < 15; i++) list.push(genNumberPuzzle());
+          return shuffle(list);
+        } else {
+          const list = [];
+          for (let i = 0; i < 15; i++) list.push(genFigureMatrix());
+          for (let i = 0; i < 15; i++) list.push(genFigureClassification());
+          for (let i = 0; i < 15; i++) list.push(genPaperFolding());
+          return shuffle(list);
+        }
+      }
+
+      /* =====================================================================
+         6. APP STATE & DOM REFERENCES
+      ===================================================================== */
+      const state = {
+        battery: "quant", // "quant" or "nonverbal"
+        attempt: 0,
+        studentName: "",
+        questions: [],
+        answers: [],
+        flagged: new Set(),
+        currentIndex: 0,
+        remainingSeconds: 3600,
+        timerId: null,
+        reviewFilter: "missed"
+      };
+
+      const el = {
+        startScreen: document.getElementById("start-screen"),
+        testScreen: document.getElementById("test-screen"),
+        resultsScreen: document.getElementById("results-screen"),
+        tabQuant: document.getElementById("tab-quant"),
+        tabNonverbal: document.getElementById("tab-nonverbal"),
+        previewQDesc: document.getElementById("preview-q-desc"),
+        nameInput: document.getElementById("student-name-input"),
+        startBtn: document.getElementById("start-btn"),
+        switchTestTopBtn: document.getElementById("switch-test-top-btn"),
+        topbarTitle: document.getElementById("topbar-student-title"),
+        answeredPill: document.getElementById("answered-pill"),
+        timerBox: document.getElementById("timer-box"),
+        timerDisplay: document.getElementById("timer-display"),
+        qNumberBadge: document.getElementById("q-number-badge"),
+        qCatBadge: document.getElementById("q-cat-badge"),
+        flagBtn: document.getElementById("flag-btn"),
+        flagBtnLabel: document.getElementById("flag-btn-label"),
+        qPrompt: document.getElementById("q-prompt"),
+        qStimulus: document.getElementById("q-stimulus"),
+        optionsGrid: document.getElementById("options-grid"),
+        prevBtn: document.getElementById("prev-btn"),
+        nextBtn: document.getElementById("next-btn"),
+        navGrid: document.getElementById("nav-grid"),
+        seedLabel: document.getElementById("seed-label"),
+        submitBtn: document.getElementById("submit-btn"),
+        submitModal: document.getElementById("submit-modal"),
+        submitModalText: document.getElementById("submit-modal-text"),
+        modalCancelBtn: document.getElementById("modal-cancel-btn"),
+        modalConfirmBtn: document.getElementById("modal-confirm-btn"),
+        resultsStudentTag: document.getElementById("results-student-tag"),
+        resultsScoreHero: document.getElementById("results-score-hero"),
+        resultsScorePct: document.getElementById("results-score-pct"),
+        resultsTargetBanner: document.getElementById("results-target-banner"),
+        goalFill: document.getElementById("goal-fill"),
+        subTitle0: document.getElementById("sub-title-0"),
+        subScore0: document.getElementById("sub-score-0"),
+        subTitle1: document.getElementById("sub-title-1"),
+        subScore1: document.getElementById("sub-score-1"),
+        subTitle2: document.getElementById("sub-title-2"),
+        subScore2: document.getElementById("sub-score-2"),
+        retakeBtn: document.getElementById("retake-btn"),
+        chooseOtherBtn: document.getElementById("choose-other-btn"),
+        toggleReviewBtn: document.getElementById("toggle-review-btn"),
+        reviewSection: document.getElementById("review-section"),
+        reviewList: document.getElementById("review-list")
+      };
+
+      function selectBatteryTab(battery) {
+        state.battery = battery;
+        const isQuant = battery === "quant";
+        el.tabQuant.classList.toggle("active", isQuant);
+        el.tabQuant.setAttribute("aria-selected", String(isQuant));
+        el.tabNonverbal.classList.toggle("active", !isQuant);
+        el.tabNonverbal.setAttribute("aria-selected", String(!isQuant));
+
+        if (isQuant) {
+          el.previewQDesc.textContent = "15 Series • 15 Analogies • 15 Puzzles";
+          el.startBtn.textContent = "Start Quantitative / Math Test (45 Qs)";
+          el.startBtn.style.background = "var(--primary)";
+        } else {
+          el.previewQDesc.textContent = "15 Matrices • 15 Classification • 15 Folding";
+          el.startBtn.textContent = "Start Nonverbal / Visual Test (45 Qs)";
+          el.startBtn.style.background = "#7e22ce";
+        }
+      }
+
+      function returnToTabsScreen() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+        el.testScreen.classList.add("hidden");
+        el.resultsScreen.classList.add("hidden");
+        el.submitModal.classList.add("hidden");
+        el.startScreen.classList.remove("hidden");
+      }
+
+      let rngState = Date.now() >>> 0;
+      function seedRng(seed) {
+        rngState = (seed >>> 0) || 1;
+      }
+
+      function rand() {
+        // Mulberry32 PRNG
+        let t = (rngState += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      }
+      function randInt(min, max) {
+        return Math.floor(rand() * (max - min + 1)) + min;
+      }
+      function pick(arr) {
+        return arr[Math.floor(rand() * arr.length)];
+      }
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      const LETTERS = ["A", "B", "C", "D"];
+
+      /* =====================================================================
+         5. TEST SESSION BUILDER (Removed duplicate block)
+      ===================================================================== */
+
+      /* =====================================================================
+         6. APP STATE & DOM REFERENCES (Already defined above)
+      ===================================================================== */
+
+      /* =====================================================================
+         7. TIMER LOGIC
+      ===================================================================== */
+      function formatTime(secs) {
+        const s = Math.max(0, secs);
+        const mins = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function updateTimerUI() {
+        el.timerDisplay.textContent = formatTime(state.remainingSeconds);
+        el.timerBox.classList.remove("warning", "critical");
+        if (state.remainingSeconds <= 300) {
+          el.timerBox.classList.add("critical");
+        } else if (state.remainingSeconds <= 600) {
+          el.timerBox.classList.add("warning");
+        }
+      }
+
+      function startTimer() {
+        if (state.timerId) clearInterval(state.timerId);
+        state.remainingSeconds = 3600;
+        updateTimerUI();
+        state.timerId = setInterval(() => {
+          state.remainingSeconds--;
+          updateTimerUI();
+          if (state.remainingSeconds <= 0) {
+            clearInterval(state.timerId);
+            state.timerId = null;
+            finishTest();
+          }
+        }, 1000);
+      }
+
+      /* =====================================================================
+         8. RENDERING FUNCTIONS
+      ===================================================================== */
+      function startNewSession() {
+        state.attempt++;
+        const nameVal = el.nameInput.value.trim();
+        state.studentName = nameVal;
+        const freshSeed = (Date.now() ^ (state.attempt * 2654435761)) >>> 0;
+        state.questions = generateTestQuestions(state.battery, freshSeed);
+        state.answers = new Array(state.questions.length).fill(null);
+        state.flagged = new Set();
+        state.currentIndex = 0;
+
+        const batteryLabel = state.battery === "quant" ? "Quantitative / Math" : "Nonverbal / Visual";
+        el.topbarTitle.textContent = state.studentName
+          ? `${state.studentName} • ${batteryLabel}`
+          : `${batteryLabel} Practice`;
+        el.seedLabel.textContent = `Fresh Set #${state.attempt}`;
+
+        el.startScreen.classList.add("hidden");
+        el.resultsScreen.classList.add("hidden");
+        el.testScreen.classList.remove("hidden");
+
+        renderNavigator();
+        renderQuestion();
+        startTimer();
+      }
+
+      function renderNavigator() {
+        const answeredCount = state.answers.filter(a => a !== null).length;
+        el.answeredPill.textContent = `${answeredCount} / 45 Answered`;
+
+        el.navGrid.innerHTML = "";
+        state.questions.forEach((_, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "nav-dot";
+          btn.textContent = idx + 1;
+          if (state.answers[idx] !== null) btn.classList.add("answered");
+          if (state.flagged.has(idx)) btn.classList.add("flagged");
+          if (idx === state.currentIndex) btn.classList.add("current");
+          btn.addEventListener("click", () => {
+            state.currentIndex = idx;
+            renderQuestion();
+            renderNavigator();
+          });
+          el.navGrid.appendChild(btn);
+        });
+      }
+
+      function renderQuestion() {
+        const idx = state.currentIndex;
+        const q = state.questions[idx];
+
+        el.qNumberBadge.textContent = `Question ${idx + 1} of 45`;
+        el.qCatBadge.textContent = `${q.category} • ${q.subtype}`;
+        el.qCatBadge.className = q.category === "Nonverbal" ? "q-cat-badge nonverbal" : "q-cat-badge";
+
+        const isFlagged = state.flagged.has(idx);
+        el.flagBtn.classList.toggle("flagged", isFlagged);
+        el.flagBtnLabel.textContent = isFlagged ? "Flagged" : "Flag for Review";
+
+        el.qPrompt.textContent = q.prompt;
+        el.qStimulus.innerHTML = q.stimulusHtml;
+
+        el.optionsGrid.innerHTML = "";
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          if (state.answers[idx] === optIdx) btn.classList.add("selected");
+          btn.innerHTML = `
+            <span class="option-letter">${LETTERS[optIdx]}</span>
+            <span class="option-content">${opt.html}</span>
+          `;
+          btn.addEventListener("click", () => selectOption(optIdx));
+          el.optionsGrid.appendChild(btn);
+        });
+
+        el.prevBtn.disabled = idx === 0;
+        el.nextBtn.textContent = idx === state.questions.length - 1 ? "Review & Submit" : "Next \u2192";
+      }
+
+      function selectOption(optIdx) {
+        state.answers[state.currentIndex] = optIdx;
+        renderQuestion();
+        renderNavigator();
+      }
+
+      function toggleFlag() {
+        if (state.flagged.has(state.currentIndex)) {
+          state.flagged.delete(state.currentIndex);
+        } else {
+          state.flagged.add(state.currentIndex);
+        }
+        renderQuestion();
+        renderNavigator();
+      }
+
+      function openSubmitModal() {
+        const unanswered = state.answers.filter(a => a === null).length;
+        el.submitModalText.textContent = unanswered === 0
+          ? "You have answered all 45 questions! Submit now to see your score and percentage."
+          : `You still have ${unanswered} unanswered question${unanswered === 1 ? "" : "s"}. Would you like to submit anyway?`;
+        el.submitModal.classList.remove("hidden");
+      }
+
+      function finishTest() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+        el.submitModal.classList.add("hidden");
+        el.testScreen.classList.add("hidden");
+        el.resultsScreen.classList.remove("hidden");
+
+        const subtypes = state.battery === "quant"
+          ? ["Number Series", "Number Analogies", "Number Puzzles"]
+          : ["Figure Matrices", "Figure Classification", "Paper Folding"];
+
+        const subStats = {};
+        subtypes.forEach(s => { subStats[s] = { correct: 0, total: 0 }; });
+
+        let totalCorrect = 0;
+        state.questions.forEach((q, idx) => {
+          const isCorrect = state.answers[idx] === q.answerIndex;
+          if (isCorrect) totalCorrect++;
+          if (subStats[q.subtype]) {
+            subStats[q.subtype].total++;
+            if (isCorrect) subStats[q.subtype].correct++;
+          }
+        });
+
+        const pct = (totalCorrect / 45) * 100;
+        const pctStr = pct.toFixed(1) + "%";
+        const passed = pct >= 97;
+        const batteryLabel = state.battery === "quant" ? "Quantitative / Math" : "Nonverbal / Visual";
+
+        el.resultsStudentTag.textContent = state.studentName
+          ? `${batteryLabel} Results for ${state.studentName} • Test Set #${state.attempt}`
+          : `${batteryLabel} Practice Results • Test Set #${state.attempt}`;
+
+        el.resultsScoreHero.textContent = `${totalCorrect} out of 45 questions correct`;
+        el.resultsScorePct.textContent = pctStr;
+        el.resultsScorePct.style.color = passed ? "var(--success)" : "var(--primary)";
+
+        el.goalFill.style.width = `${Math.min(100, pct)}%`;
+        el.goalFill.classList.toggle("pass", passed);
+
+        if (passed) {
+          el.resultsTargetBanner.className = "target-banner pass";
+          el.resultsTargetBanner.textContent = "Goal Met! Above the 97% TAG Target!";
+        } else {
+          const needed = Math.max(0, 44 - totalCorrect);
+          el.resultsTargetBanner.className = "target-banner keep-going";
+          el.resultsTargetBanner.textContent = `${needed} more correct answer${needed === 1 ? "" : "s"} needed for the 97% TAG target (44/45).`;
+        }
+
+        const titleEls = [el.subTitle0, el.subTitle1, el.subTitle2];
+        const scoreEls = [el.subScore0, el.subScore1, el.subScore2];
+        subtypes.forEach((sub, i) => {
+          const st = subStats[sub];
+          const sPct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+          titleEls[i].textContent = sub;
+          scoreEls[i].textContent = `${st.correct} / ${st.total} (${sPct}%)`;
+        });
+
+        el.reviewSection.classList.add("hidden");
+        el.toggleReviewBtn.textContent = "Show Answer Review";
+        state.reviewFilter = "missed";
+        document.querySelectorAll(".filter-pill").forEach(p => {
+          p.classList.toggle("active", p.dataset.filter === "missed");
+        });
+        renderReviewList();
+      }
+
+      function renderReviewList() {
+        el.reviewList.innerHTML = "";
+        const filtered = state.questions
+          .map((q, idx) => ({ q, idx, userAns: state.answers[idx], isCorrect: state.answers[idx] === q.answerIndex }))
+          .filter(item => {
+            if (state.reviewFilter === "missed") return !item.isCorrect;
+            if (state.reviewFilter === "correct") return item.isCorrect;
+            return true;
+          });
+
+        if (filtered.length === 0) {
+          el.reviewList.innerHTML = `<div class="review-item" style="text-align:center; color:var(--text-muted); font-weight:700;">No questions in this filter. Great job!</div>`;
+          return;
+        }
+
+        filtered.forEach(item => {
+          const card = document.createElement("div");
+          card.className = `review-item ${item.isCorrect ? "correct" : "incorrect"}`;
+          const userLetter = item.userAns !== null ? LETTERS[item.userAns] : "Unanswered";
+          const rightLetter = LETTERS[item.q.answerIndex];
+          const userPreview = item.userAns !== null ? item.q.options[item.userAns].html : "<em>Blank</em>";
+          const rightPreview = item.q.options[item.q.answerIndex].html;
+
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+              <strong>Question ${item.idx + 1} • ${item.q.category} (${item.q.subtype})</strong>
+              <span style="font-weight:800; color:${item.isCorrect ? "var(--success)" : "var(--danger)"};">
+                ${item.isCorrect ? "&#10004; Correct" : "&#10008; Incorrect"}
+              </span>
+            </div>
+            <div style="font-weight:600; margin-bottom:10px;">${item.q.prompt}</div>
+            <div class="q-stimulus" style="min-height:90px; padding:12px; margin-bottom:12px;">${item.q.stimulusHtml}</div>
+            <div class="review-answers">
+              <div class="ans-chip ${item.isCorrect ? "good" : "bad"}" style="display:flex; align-items:center; gap:8px;">
+                <span>Your Answer: ${userLetter}</span>
+                <span>${userPreview}</span>
+              </div>
+              <div class="ans-chip good" style="display:flex; align-items:center; gap:8px;">
+                <span>Correct Answer: ${rightLetter}</span>
+                <span>${rightPreview}</span>
+              </div>
+            </div>
+            <div class="explanation-box"><strong>Explanation:</strong> ${item.q.explanation}</div>
+          `;
+          el.reviewList.appendChild(card);
+        });
+      }
+
+      /* =====================================================================
+         9. EVENT LISTENERS & KEYBOARD SHORTCUTS (Chromebook Friendly)
+      ===================================================================== */
+      el.tabQuant.addEventListener("click", () => selectBatteryTab("quant"));
+      el.tabNonverbal.addEventListener("click", () => selectBatteryTab("nonverbal"));
+      el.startBtn.addEventListener("click", startNewSession);
+      el.retakeBtn.addEventListener("click", startNewSession);
+      el.switchTestTopBtn.addEventListener("click", returnToTabsScreen);
+      el.chooseOtherBtn.addEventListener("click", returnToTabsScreen);
+
+      el.prevBtn.addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderQuestion();
+          renderNavigator();
+        }
+      });
+
+      el.nextBtn.addEventListener("click", () => {
+        if (state.currentIndex < state.questions.length - 1) {
+          state.currentIndex++;
+          renderQuestion();
+          renderNavigator();
+        } else {
+          openSubmitModal();
+        }
+      });
+
+      el.flagBtn.addEventListener("click", toggleFlag);
+      el.submitBtn.addEventListener("click", openSubmitModal);
+      el.modalCancelBtn.addEventListener("click", () => el.submitModal.classList.add("hidden"));
+      el.modalConfirmBtn.addEventListener("click", finishTest);
+
+      el.toggleReviewBtn.addEventListener("click", () => {
+        const isHidden = el.reviewSection.classList.toggle("hidden");
+        el.toggleReviewBtn.textContent = isHidden ? "Show Answer Review" : "Hide Answer Review";
+      });
+
+      document.querySelectorAll(".filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          state.reviewFilter = pill.dataset.filter;
+          renderReviewList();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (el.testScreen.classList.contains("hidden")) return;
+        if (!el.submitModal.classList.contains("hidden")) return;
+        const key = e.key.toLowerCase();
+        if (["a", "b", "c", "d"].includes(key)) {
+          selectOption(["a", "b", "c", "d"].indexOf(key));
+        } else if (e.key === "ArrowLeft") {
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderQuestion();
+            renderNavigator();
+          }
+        } else if (e.key === "ArrowRight") {
+          if (state.currentIndex < state.questions.length - 1) {
+            state.currentIndex++;
+            renderQuestion();
+            renderNavigator();
+          }
+        } else if (key === "f") {
+          toggleFlag();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
