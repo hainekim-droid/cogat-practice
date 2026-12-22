@@ -22,7 +22,7 @@ duckling>duck>quack,pond,web,feather` },
     group: { d: [2, 3], why: 'one member and the name for a whole group of them', t: `
 wolf>pack>howl,den,fur,forest
 lion>pride>mane,roar,jungle,cub
-bee>swarm>honey,sting,hive,flower
+bee>swarm>honey,sting,buzz,flower
 fish>school>water,fin,tank,hook
 cow>herd>milk,barn,grass,farmer
 singer>choir>song,voice,stage,microphone
@@ -50,7 +50,7 @@ sculptor>chisel>statue,museum,marble,art` },
     place: { d: [1, 3], why: 'a worker and the place where that person works', t: `
 judge>courtroom>gavel,law,robe,lawyer
 chef>kitchen>apron,recipe,dinner,knife
-pilot>cockpit>airplane,uniform,cloud,passenger
+pilot>cockpit>wings,uniform,cloud,passenger
 scientist>laboratory>experiment,microscope,theory,coat
 actor>stage>costume,script,movie star,applause
 farmer>field>tractor,corn,harvest,overalls
@@ -58,8 +58,8 @@ miner>tunnel>coal,helmet,pickaxe,gold
 teacher>classroom>lesson,homework,student,chalk
 pharmacist>drugstore>medicine,prescription,pill,doctor
 blacksmith>forge>hammer,horseshoe,iron,anvil
-goalkeeper>net>glove,whistle,referee,kick
-curator>museum>painting,visitor,history,ticket` },
+librarian>library>book,shelf,reader,quiet
+waiter>restaurant>menu,tray,tip,apron` },
     part: { d: [1, 3], why: 'a part and the whole thing it belongs to', t: `
 petal>flower>bee,smell,garden,vase
 spoke>wheel>road,spin,round,travel
@@ -76,7 +76,7 @@ wick>candle>flame,light,birthday,melt
 crust>pie>bake,sweet,oven,fork
 stanza>poem>write,poet,rhyme,paper
 letter>word>mailbox,stamp,pencil,envelope
-minute>hour>clock,watch,time,late` },
+minute>hour>clock,watch,early,late` },
     stronger: { d: [2, 4], why: 'a word and a much stronger word for the same idea', t: `
 warm>scorching>cool,sunny,summer,mild
 cool>freezing>warm,mild,winter,fan
@@ -91,7 +91,7 @@ old>ancient>new,aged,grandparent,young
 dirty>filthy>clean,dusty,soap,mud
 happy>overjoyed>sad,pleased,smile,content
 interesting>fascinating>boring,book,curious,dull
-breeze>gale>calm,air,kite,gust
+breeze>gale>calm,air,kite,fan
 drizzle>downpour>cloud,umbrella,sprinkle,puddle
 tap>pound>touch,finger,pat,water
 sip>gulp>taste,cup,straw,thirsty
@@ -123,12 +123,12 @@ begin>conclude>start,first,launch,open` },
     same: { d: [2, 4], why: 'two words that mean almost the same thing', t: `
 courageous>brave>afraid,soldier,strong,rescue
 assist>help>hurt,nurse,ask,follow
-conceal>hide>show,mask,secret,find
-weary>tired>energetic,bed,worn,wake
-peculiar>strange>normal,special,person,plain
+conceal>hide>show,costume,secret,find
+weary>tired>energetic,bed,strong,wake
+peculiar>strange>normal,familiar,person,plain
 purchase>buy>sell,store,money,price
 vanish>disappear>appear,magician,smoke,ghost
-sincere>honest>false,promise,polite,serious
+sincere>honest>false,promise,polite,funny
 error>mistake>correct,eraser,test,answer
 rapid>fast>slow,river,runner,race
 reply>answer>question,letter,ask,voice
@@ -144,12 +144,12 @@ ascend>climb>descend,mountain,stairs,airplane` },
     home: { d: [1, 2], why: 'an animal and the home it lives in', t: `
 bee>hive>honey,flower,sting,buzz
 spider>web>fly,leg,silk,bite
-beaver>lodge>dam,tail,river,log
-rabbit>burrow>carrot,hop,ear,meadow
+beaver>lodge>teeth,tail,branch,log
+rabbit>burrow>carrot,hop,ear,fur
 horse>stable>saddle,race,hoof,hay
 pig>sty>mud,bacon,snout,farmer
 bird>nest>feather,worm,wing,sky
-bear>den>fur,honey,claw,forest
+bear>den>fur,honey,claw,growl
 chicken>coop>egg,rooster,feather,corn
 bat>cave>night,wing,insect,vampire` },
     use: { d: [1, 3], why: 'an object and what it is used to do', t: `
@@ -157,25 +157,25 @@ scissors>cut>paper,sharp,handle,glue
 shovel>dig>hole,dirt,garden,beach
 needle>sew>thread,sharp,button,cloth
 ruler>measure>inch,straight,wood,line
-broom>sweep>dust,floor,handle,kitchen
-scale>weigh>heavy,pound,bathroom,balance
+broom>sweep>dirt,floor,handle,kitchen
+scale>weigh>heavy,number,bathroom,doctor
 oven>bake>hot,bread,kitchen,timer
 lamp>illuminate>bulb,dark,desk,shade
 anchor>hold>ship,heavy,sea,sail
 sponge>absorb>water,soft,sink,soap
 hammer>pound>nail,heavy,toolbox,carpenter
 magnet>attract>metal,iron,pole,refrigerator
-umbrella>shield>rain,wet,cloud,handle
+kettle>boil>tea,steam,stove,hot
 eraser>remove>pencil,mistake,rubber,write
 microscope>magnify>cell,lens,scientist,tiny` },
     made: { d: [2, 3], why: 'a material and something made from it', t: `
 wool>sweater>sheep,warm,shear,farm
 milk>cheese>cow,white,drink,glass
 clay>pottery>mud,wet,oven,shape
-sand>glass>beach,desert,castle,grain
+sand>glass>beach,desert,ocean,grain
 rubber>tire>car,bounce,stretch,tree
 grape>raisin>vine,purple,juicy,bunch
-cucumber>pickle>green,salad,garden,crunchy
+cucumber>pickle>green,vine,garden,crunchy
 cocoa bean>chocolate>brown,tropics,sweet,tree
 wheat>flour>farmer,field,golden,grain
 silk>scarf>worm,soft,smooth,expensive
@@ -199,11 +199,11 @@ practice>improvement>coach,sport,effort,schedule
 fire>smoke>match,wood,water,firefighter
 joke>laughter>clown,comedian,story,riddle
 virus>illness>doctor,tiny,medicine,germ
-drought>dryness>desert,flood,cloud,summer
+spark>fire>match,wood,water,candle
 studying>knowledge>desk,school,library,pencil
 rainfall>flood>cloud,umbrella,drought,sky
 heat>melting>oven,ice cube,summer,thermometer
-insult>anger>word,bully,apology,compliment
+insult>anger>word,bully,name,compliment
 exercise>fitness>gym,sneakers,treadmill,coach
 mystery>curiosity>detective,clue,novel,secret
 overeating>stomachache>food,dinner,fork,hunger` },
@@ -214,13 +214,13 @@ bear>fur>claws,cave,honey,growl
 porcupine>quills>forest,claws,rodent,paws
 turtle>shell>slow,pond,egg,flippers
 sheep>wool>lamb,farm,shepherd,grass
-person>skin>hands,house,bones,clothes` },
+person>skin>hands,house,bones,blood` },
     maker: { d: [2, 4], why: 'a person and something that person creates', t: `
 author>novel>library,reader,pencil,bookstore
 sculptor>statue>chisel,museum,marble,hammer
 composer>symphony>piano,orchestra,concert hall,musician
-architect>blueprint>ruler,bricklayer,city,hard hat
-poet>poem>rhyme,feeling,reader,notebook
+architect>blueprint>ruler,bricklayer,office,hard hat
+poet>poem>pencil,feeling,reader,notebook
 tailor>suit>needle,thread,customer,sewing machine
 cartographer>map>explorer,compass,country,traveler
 choreographer>dance>ballerina,stage,music,ballet shoes
@@ -230,8 +230,8 @@ weaver>cloth>loom,wool,thread,sheep
 baker>bread>oven,flour,apron,yeast` },
     studies: { d: [3, 5], why: 'an expert and what that expert studies', t: `
 astronomer>stars>telescope,night,observatory,rocket
-geologist>rocks>hammer,maps,climbers,backpacks
-botanist>plants>greenhouse,microscope,gardeners,soil
+geologist>rocks>hammers,lamps,climbers,backpacks
+botanist>plants>greenhouses,microscopes,gardeners,raincoats
 zoologist>animals>zoo,cages,safari,veterinarian
 meteorologist>weather>meteors,umbrella,television,satellite
 paleontologist>fossils>shovel,museum,desert,patients
@@ -270,8 +270,8 @@ spectator>watches>performs,competes,scores,referees` },
   },
 
   GROUPS: [
-    [1, 'fruits with one large pit', 'peach,plum,cherry,apricot,mango,nectarine,olive', 'apple,banana,strawberry,orange,watermelon,grape,carrot'],
-    [1, 'tools for eating', 'fork,spoon,chopsticks,knife,ladle,tongs', 'plate,napkin,table,bowl,oven,recipe'],
+    [1, 'fruits', 'peach,plum,cherry,apple,banana,grape,pear', 'carrot,lettuce,potato,celery,onion,cabbage'],
+    [1, 'tools for eating', 'fork,spoon,chopsticks,knife', 'plate,napkin,table,bowl,oven,recipe'],
     [1, 'insects', 'ant,beetle,moth,grasshopper,wasp,cricket,dragonfly', 'spider,worm,snail,hummingbird,web,scorpion'],
     [1, 'things you wear on your feet', 'boot,sandal,slipper,sneaker,moccasin,sock', 'glove,scarf,belt,mitten,bracelet,helmet'],
     [1, 'parts of a tree', 'trunk,branch,root,leaf,bark,twig', 'soil,nest,forest,grass,ladder,axe'],
@@ -280,15 +280,15 @@ spectator>watches>performs,competes,scores,referees` },
     [2, 'instruments you play by blowing', 'flute,trumpet,clarinet,tuba,saxophone,trombone,oboe', 'violin,drum,piano,cymbal,harp,guitar'],
     [2, 'baby animals', 'cub,foal,fawn,calf,gosling,joey,kitten', 'mare,rooster,goose,stallion,bull,herd'],
     [2, 'bodies of water', 'lake,river,ocean,pond,bay,stream,lagoon', 'island,bridge,beach,valley,boat,shore'],
-    [2, 'shapes with straight sides', 'triangle,square,pentagon,hexagon,rectangle,trapezoid', 'circle,oval,sphere,crescent,line,corner'],
-    [2, 'units of length', 'inch,mile,foot,meter,yard,kilometer', 'pound,gallon,minute,ruler,quart,degree'],
-    [2, 'units of time', 'second,decade,hour,century,week,month', 'clock,birthday,early,inch,calendar,soon'],
+    [2, 'buildings that people live in', 'house,apartment,cabin,cottage,mansion,igloo', 'bank,library,factory,museum,airport,barn'],
+    [2, 'things that you read', 'novel,magazine,newspaper,letter,poem,comic book', 'pencil,library,author,movie,radio,painting'],
+    [2, 'units of time', 'second,decade,hour,century,week,month', 'clock,birthday,early,watch,calendar,soon'],
     [2, 'things that give light', 'lantern,candle,flashlight,sun,torch,headlight', 'mirror,window,curtain,shadow,eyeglasses,switch'],
     [2, 'reptiles', 'snake,turtle,lizard,crocodile,gecko,iguana', 'frog,salamander,shark,penguin,toad,eel'],
     [2, 'mammals that live in the ocean', 'whale,dolphin,seal,walrus,porpoise,manatee', 'shark,octopus,penguin,tuna,jellyfish,sea turtle'],
-    [2, 'birds that cannot fly', 'penguin,ostrich,emu,kiwi,dodo,cassowary', 'eagle,parrot,owl,bat,swan,pelican'],
-    [2, 'vegetables that grow underground', 'carrot,potato,beet,radish,turnip,parsnip', 'lettuce,pumpkin,corn,celery,cabbage,tomato'],
-    [2, 'things that fly without flapping', 'airplane,rocket,glider,helicopter,blimp,kite', 'robin,butterfly,bat,submarine,train,mosquito'],
+    [4, 'birds that cannot fly', 'penguin,ostrich,emu,kiwi,dodo', 'eagle,parrot,owl,bat,swan,pelican'],
+    [3, 'vegetables that grow underground', 'carrot,potato,beet,radish,turnip,parsnip', 'lettuce,pumpkin,corn,celery,cabbage,tomato'],
+    [2, 'things made by people that fly', 'airplane,rocket,glider,helicopter,blimp,kite', 'robin,butterfly,bat,submarine,train,mosquito'],
     [2, 'people in a family', 'aunt,cousin,nephew,grandmother,uncle,niece', 'neighbor,classmate,teacher,friend,dentist,mayor'],
     [2, 'containers for liquid', 'pitcher,bottle,jug,canteen,mug,thermos', 'basket,envelope,wallet,birdcage,net,crate'],
     [3, 'words that mean "very big"', 'huge,enormous,gigantic,immense,colossal,massive', 'tiny,heavy,strong,loud,narrow,average'],
@@ -296,13 +296,13 @@ spectator>watches>performs,competes,scores,referees` },
     [3, 'ways of walking slowly', 'stroll,saunter,amble,plod,trudge,shuffle', 'sprint,dash,leap,gallop,skate,rush'],
     [3, 'words for quiet talking', 'whisper,murmur,mumble,mutter', 'shout,shriek,listen,announce,cheer,bellow'],
     [3, 'words for being happy', 'joyful,cheerful,delighted,merry,glad,jolly', 'gloomy,calm,friendly,jealous,sleepy,polite'],
-    [3, 'words that mean "to look"', 'stare,gaze,peek,glance,glimpse,peer', 'listen,blink,touch,whisper,grasp,sniff'],
+    [3, 'words that mean "to look"', 'stare,gaze,peek,glance,glimpse,peer', 'listen,chew,touch,whisper,grasp,sniff'],
     [3, 'tools for cutting', 'saw,scissors,axe,knife,razor,cleaver', 'hammer,wrench,pliers,shovel,screwdriver,glue'],
     [3, 'things that hold other things together', 'glue,tape,staple,nail,paper clip,screw', 'scissors,ruler,eraser,saw,paint,pencil'],
     [3, 'kinds of storms or wind', 'tornado,hurricane,blizzard,typhoon,cyclone,monsoon', 'earthquake,rainbow,volcano,avalanche,drought,sunrise'],
     [3, 'metals', 'copper,silver,iron,aluminum,tin,nickel,gold', 'diamond,marble,plastic,granite,rubber,ruby'],
     [3, 'precious stones', 'ruby,emerald,sapphire,diamond,topaz,opal', 'silver,necklace,gold,brick,crown,pebble'],
-    [3, 'numbers that are multiples of 7', '14,21,35,49,63,28,56', '17,27,37,48,54,64'],
+    [3, 'words for very loud sounds', 'blaring,deafening,thunderous,booming,earsplitting', 'silent,gentle,bright,hushed,rapid,distant'],
     [3, 'animals that are active at night', 'owl,bat,raccoon,firefly,opossum,moth', 'rooster,squirrel,eagle,butterfly,chicken,robin'],
     [3, 'people who perform', 'actor,singer,dancer,magician,comedian,juggler', 'audience,author,usher,plumber,ticket,farmer'],
     [4, 'words that name a group', 'flock,herd,swarm,pack,crowd,team,fleet', 'shepherd,captain,member,stadium,leader,lonely'],
@@ -310,12 +310,12 @@ spectator>watches>performs,competes,scores,referees` },
     [4, 'words for a very small amount', 'crumb,speck,drop,pinch,trace,dab', 'heap,bucket,load,pile,mountain,half'],
     [4, 'words that mean "to make bigger"', 'expand,enlarge,inflate,magnify,widen,increase', 'reduce,repair,trim,compress,measure,polish'],
     [4, 'words that mean "to stop or end"', 'cease,halt,quit,finish,conclude,discontinue', 'begin,delay,continue,hurry,repeat,launch'],
-    [4, 'things that are cold', 'glacier,icicle,snowflake,iceberg,frost,sleet', 'waterfall,volcano,raindrop,cloud,ember,steam'],
+    [4, 'things that are cold', 'glacier,icicle,snowflake,iceberg,frost,sleet', 'waterfall,volcano,raindrop,campfire,ember,steam'],
     [4, 'words about being brave', 'bold,courageous,fearless,daring,heroic,valiant', 'timid,clever,gentle,honest,wealthy,weary'],
     [4, 'places where money or valuables are kept', 'bank,vault,safe,wallet,purse,treasury', 'mailbox,garage,pantry,banker,coin,closet'],
-    [4, 'words that read the same backward', 'level,noon,kayak,radar,civic,madam', 'paddle,river,midnight,letter,canoe,rotate'],
-    [4, 'square numbers', '9,25,49,64,81,36,16', '18,50,63,72,90,48'],
-    [4, 'prime numbers', '7,11,13,17,19,23,29', '9,15,21,27,33,49'],
+    [4, 'people who travel from place to place', 'explorer,pioneer,voyager,wanderer,nomad,adventurer', 'landlord,librarian,gardener,hermit,cashier,shopkeeper'],
+    [4, 'words that mean "to confuse"', 'puzzle,baffle,bewilder,perplex,mystify,confound', 'explain,clarify,annoy,solve,teach,frighten'],
+    [4, 'words for the highest point', 'summit,peak,crest,pinnacle,apex', 'valley,base,slope,canyon,cave,shore'],
     [5, 'words that mean "to say that something is true"', 'claim,assert,declare,insist,maintain', 'question,deny,wonder,doubt,ignore,request'],
     [5, 'words for things that do not last', 'temporary,brief,fleeting,momentary,passing', 'eternal,ancient,steady,permanent,endless,reliable'],
     [5, 'words about using few words', 'brief,concise,short,terse,compact', 'talkative,wordy,loud,lengthy,rude,chatty'],
@@ -334,7 +334,7 @@ Maya forgot her umbrella, so she got ___ in the storm.|soaked|dry,warm,lost,earl
 The library is a place where people should speak ___.|softly|angrily,loudly,rudely,noisily
 Because the ice was thin, it was ___ to skate on the pond.|dangerous|safe,polite,delicious,easy
 The puppy was so ___ that it chewed through every shoe in the house.|destructive|sleepy,obedient,shy,quiet
-Instead of arguing, the two friends decided to ___ the last cookie.|share|hide,bake,burn,count
+Instead of arguing, the two friends decided to ___ the last cookie.|share|drop,bake,burn,lose
 The desert gets very little rain, so most plants there need little ___.|water|sunlight,sand,air,heat
 Leo saved his allowance for months because the bicycle was ___.|expensive|broken,free,cheap,small
 The movie was so long that some people ___ before it ended.|left|arrived,clapped,began,paid
@@ -379,7 +379,7 @@ The medicine tasted ___, but it made him feel better.|awful|wonderful,sweet,deli
 Before airplanes were invented, a trip across the ocean was ___.|slow|brief,instant,modern,simple
 The mayor promised to ___ the park by planting trees and fixing the benches.|improve|abandon,shrink,avoid,sell
 Honeybees are ___ insects because they help plants make fruit and seeds.|useful|harmful,lazy,worthless,rare
-The witness could not describe the thief because she had only ___ him for a second.|glimpsed|studied,known,chased,followed
+The witness could not describe the thief because she had only ___ him for a second.|glimpsed|studied,known,trusted,invited
 Our cat is ___; she investigates every box and bag we bring home.|curious|lazy,bored,timid,ordinary
 The farmer was worried because the lack of rain would ___ his crops.|ruin|water,ripen,protect,sell
 Wearing a helmet can ___ serious injuries.|prevent|cause,invite,increase,enjoy
@@ -418,7 +418,7 @@ Coral reefs are ___; even a small change in temperature can ___ them.|fragile ..
 The king was ___ by his people because he ruled with ___.|loved ... fairness|hated ... kindness,admired ... cruelty,loved ... greed,feared ... mercy
 Since the two maps ___ each other, we did not know which one to ___.|contradicted ... trust|matched ... believe,copied ... follow,contradicted ... fold,agreed with ... choose
 The company ___ the toy after learning that it was ___.|recalled ... unsafe|recalled ... popular,advertised ... dangerous,praised ... broken,made ... finished
-Plants that ___ in the shade often ___ in bright sun.|thrive ... wither|thrive ... flourish,die ... wilt,grow ... bloom,suffer ... shrivel
+Although some plants ___ in the shade, they ___ in bright sun.|thrive ... wither|thrive ... flourish,die ... wilt,grow ... bloom,suffer ... shrivel
 The clues seemed ___, but the detective discovered how they were ___.|unrelated ... connected|connected ... linked,useful ... helpful,unrelated ... separate,clear ... obvious
 An island nation often depends on ___ because it is ___ by water.|ships ... surrounded|trucks ... covered,trains ... divided,ships ... untouched,roads ... circled
 The first snow was ___, but by morning a ___ blanket covered the town.|light ... thick|heavy ... deep,light ... thin,late ... warm,brief ... tiny
