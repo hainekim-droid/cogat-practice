@@ -34,7 +34,7 @@
     const K = load('kept', []);
     $('past').innerHTML = R.length ? `<h2>Finished tests on this computer</h2><div class="plist">${R.slice(-12).reverse().map(r => `<button type="button" data-r="${r.id}"${K.some(k => k.id === r.id) ? '' : ' disabled'}><b>${esc(r.who)}</b><span>${BAT[r.bat][0]}, ${LVL[r.lvl][0]}</span><span class="d">${new Date(r.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span><b>${r.ok} / ${r.n}</b></button>`).join('')}</div>` : '';
     $('past').onclick = e => { const b = e.target.closest('[data-r]'), k = b && K.find(k => k.id === b.dataset.r); if (k) result(R.find(r => r.id === k.id), k); };
-    page('home');
+    page('home'); net();
   }
   $('nick').oninput = e => { set.who = e.target.value.trim(); save('set', set); $('err').textContent = ''; };
   $('setup').onsubmit = e => {
@@ -87,7 +87,7 @@
   function result(r, k) {
     const goal = Math.ceil(r.n * .97), blank = k.a.filter(x => x === null).length;
     $('result').innerHTML = `<header class="score"><div class="in"><div><div class="big">${r.ok}<small> / ${r.n}</small></div><b>${pct(r)}% correct</b></div><div><p><b>${esc(r.who)}, ${BAT[r.bat][0]}, ${LVL[r.lvl][0]}.</b> ${r.ok >= goal ? `Goal reached: ${goal} or more right.` : `The goal is ${goal}. ${goal - r.ok} more to go.`} Time used: ${mmss(r.secs)}.${blank ? ` ${blank} left blank.` : ''}</p>${Engine.BATTERY[r.bat].map((t, i) => bar(t, r.by[i])).join('')}</div></div></header>
-      <div class="pg"><div class="acts"><button class="go" id="again">New test, new questions</button><button class="plain" id="back">Home</button></div>
+      <div class="pg"><div class="acts"><button class="go" id="again">New test, new questions</button><button class="plain" id="back">Home</button></div><p class="net" hidden></p>
       <h2>Look at your answers</h2><div class="seg" id="flt" style="margin-bottom:18px"></div><div id="list"></div></div>`;
     const miss = k.q.map((q, i) => i).filter(i => k.a[i] !== k.q[i].ans); let f = miss.length ? 'miss' : 'all';
     const draw = () => {
@@ -95,7 +95,7 @@
       $('list').innerHTML = (f === 'miss' ? miss : k.q.map((_, i) => i)).map(i => { const q = k.q[i], a = k.a[i], ok = a === q.ans; return `<article class="rev"><h3>${i + 1}. ${q.type}: <span class="${ok ? 'yes' : 'no'}">${ok ? 'right' : a === null ? `no answer, it was ${L[q.ans]}` : `you chose ${L[a]}, it was ${L[q.ans]}`}</span></h3><p>${q.prompt}</p><div class="stim">${stim(q.stim)}</div><div class="opts ${kindOf(q)}" style="--n:${q.opts.length}">${q.opts.map((o, j) => `<div class="opt${j === q.ans ? ' right' : j === a ? ' mine' : ''}"><span class="dot">${L[j]}</span>${opt(o)}</div>`).join('')}</div><p class="why">${why(q)}</p></article>`; }).join('') || '<p>Nothing missed. Every answer is right.</p>';
     };
     $('flt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { f = b.dataset.f; draw(); } };
-    $('again').onclick = () => { set.who = r.who; set.bat = r.bat; save('set', set); begin(); }; $('back').onclick = home; draw(); page('result');
+    $('again').onclick = () => { set.who = r.who; set.bat = r.bat; save('set', set); begin(); }; $('back').onclick = home; draw(); page('result'); net();
   }
 
   /* ---------- Family store: results are sent by themselves and tried again later if offline ---------- */
@@ -105,11 +105,21 @@
      so every device learns that the result is gone and none sends it again. */
   const GONE = '__deleted__', gone = () => new Set([...load('gone', []), ...cloud.filter(r => r.who === GONE).map(r => r.id)]);
   function tidy() { const g = gone(); for (const k of ['results', 'kept']) { const a = load(k, []), b = a.filter(r => !g.has(r.id)); if (b.length < a.length) save(k, b); } }
+  const waiting = () => { const out = new Set([...cloud.map(r => r.id), ...load('sent', [])]); return load('results', []).filter(r => !out.has(r.id)); };
   async function push() {
-    if (!SYNC || !code()) { state = 'local'; return; }
-    await pull(); if (state !== 'live') return; tidy();
-    const have = new Set(cloud.map(r => r.id)), sent = new Set(load('sent', []));
-    for (const r of load('results', [])) if (!sent.has(r.id) && !have.has(r.id)) { try { const x = await call({ method: 'POST', body: JSON.stringify(r) }); if (!x.ok) return; sent.add(r.id); save('sent', [...sent]); } catch { return; } }
+    if (!SYNC || !code()) { state = 'local'; return net(); }
+    await pull(); if (state !== 'live') return net(); tidy();
+    for (const r of waiting()) { try { const x = await call({ method: 'POST', body: JSON.stringify(r) }); if (x.ok) save('sent', [...load('sent', []), r.id]); } catch { state = 'off'; break; } }
+    net();
+  }
+  /* Tell the child (and a parent looking on) whether scores leave this computer. */
+  function net() {
+    const n = waiting().length, few = n === 1 ? '1 score is' : `${n} scores are`;
+    const t = !SYNC ? '' : !code() ? ['Scores stay on this computer for now. Ask a parent to open the family link here.', '부모님: 이 컴퓨터에서 아이용 링크를 한 번 열어 주세요. 이미 본 시험 결과도 같이 올라가요.']
+      : state === 'code' ? ['The family link on this computer is not right. Ask a parent to open it again.', '부모님: 아이용 링크를 다시 열어 주세요.']
+      : state === 'live' && !n ? ['Scores from this computer go to the parents’ page.', ''] : state === 'local' ? ''
+      : [n ? `${few} waiting to be sent. Nothing is lost.` : 'The parents’ page cannot be reached right now. Scores are kept here.', '부모님: 인터넷이 연결되면 저절로 올라가요. 계속 이러면 이 컴퓨터에서 결과 저장소가 막혀 있을 수 있어요.'];
+    for (const p of document.querySelectorAll('.net')) { p.hidden = !t; p.classList.toggle('warn', !!t && !!t[1]); p.innerHTML = t ? t[0] + (t[1] ? `<br><span lang="ko">${t[1]}</span>` : '') : ''; }
   }
   async function pull() { try { const x = await call(); state = x.ok ? 'live' : x.status === 401 ? 'code' : 'off'; if (x.ok) cloud = (await x.json()).filter(r => r && BAT[r.bat] && LVL[r.lvl] && Array.isArray(r.by)); } catch { state = 'off'; } }
   async function erase(list) {
@@ -156,5 +166,5 @@
     if (m ? m[1] === 'parents' : location.hash === '#parents') parents(); else { const now = load('now', null); if (now && !T) T = now; T ? open() : home(); }
   }
   $('bubbles').innerHTML = [2, 0, 4, 1].map((a, r) => `<text x="6" y="${40 + r * 46}" font-size="20" font-weight="700" fill="#1d1b2e">${r + 1}</text>` + [0, 1, 2, 3, 4].map(c => `<circle cx="${54 + c * 50}" cy="${33 + r * 46}" r="17" fill="${c === a ? '#22222e' : '#fff'}" stroke="#b3152b" stroke-width="2.5"/>` + (c === a ? '' : `<text x="${54 + c * 50}" y="${39 + r * 46}" text-anchor="middle" font-size="16" fill="#b3152b">${L[c]}</text>`)).join('')).join('');
-  addEventListener('hashchange', route); addEventListener('online', push); route(); push();
+  addEventListener('hashchange', () => { route(); push(); }); addEventListener('online', push); document.addEventListener('visibilitychange', () => { if (!document.hidden && waiting().length) push(); }); route(); push();
 }
