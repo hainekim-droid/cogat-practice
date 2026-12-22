@@ -1,6 +1,6 @@
 {
   /* Address of the family results store (see worker/). Empty: results stay on this device. */
-  const SYNC = '';
+  const SYNC = 'https://cogat-results.hainekim.workers.dev';
   const $ = i => document.getElementById(i), { stim, opt, why, esc } = Draw, L = 'ABCDE';
   const mem = {}, load = (k, d) => { try { return JSON.parse(localStorage.getItem('cogat.' + k)) ?? mem[k] ?? d; } catch { return mem[k] ?? d; } };
   const save = (k, v) => { mem[k] = v; try { v === null ? localStorage.removeItem('cogat.' + k) : localStorage.setItem('cogat.' + k, JSON.stringify(v)); return true; } catch { return false; } };
