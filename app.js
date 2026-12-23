@@ -89,18 +89,22 @@
     $('result').innerHTML = `<header class="score"><div class="in"><div><div class="big">${r.ok}<small> / ${r.n}</small></div><b>${pct(r)}% correct</b></div><div><p><b>${esc(r.who)}, ${BAT[r.bat][0]}, ${LVL[r.lvl][0]}.</b> ${r.ok >= goal ? `Goal reached: ${goal} or more right.` : `The goal is ${goal}. ${goal - r.ok} more to go.`} Time used: ${mmss(r.secs)}.${blank ? ` ${blank} left blank.` : ''}</p>${Engine.BATTERY[r.bat].map((t, i) => bar(t, r.by[i])).join('')}</div></div></header>
       <div class="pg"><div class="acts"><button class="go" id="again">New test, new questions</button><button class="plain" id="back">Home</button></div><p class="net" hidden></p>
       <h2>Look at your answers</h2><div class="seg" id="flt" style="margin-bottom:18px"></div><div id="list"></div></div>`;
+    $('again').onclick = () => { set.who = r.who; set.bat = r.bat; save('set', set); begin(); }; $('back').onclick = home; review($('flt'), $('list'), k); page('result'); net();
+  }
+  const EN = { miss: 'Missed', all: 'All', right: 'right', none: a => `no answer, it was ${a}`, wrong: (m, a) => `you chose ${m}, it was ${a}`, clean: 'Nothing missed. Every answer is right.', type: t => t };
+  const KR = { miss: '틀린 문제', all: '전체', right: '맞음', none: a => `답 안 함, 정답 ${a}`, wrong: (m, a) => `고른 답 ${m}, 정답 ${a}`, clean: '틀린 문제가 없어요. 전체를 누르면 푼 문제를 다 볼 수 있어요.', type: t => KO[t] || t };
+  function review(flt, list, k, W = EN) {
     const miss = k.q.map((q, i) => i).filter(i => k.a[i] !== k.q[i].ans); let f = miss.length ? 'miss' : 'all';
     const draw = () => {
-      $('flt').innerHTML = [['miss', `Missed (${miss.length})`], ['all', `All (${k.q.length})`]].map(([v, t]) => `<button class="pick" data-f="${v}" aria-pressed="${v === f}">${t}</button>`).join('');
-      $('list').innerHTML = (f === 'miss' ? miss : k.q.map((_, i) => i)).map(i => { const q = k.q[i], a = k.a[i], ok = a === q.ans; return `<article class="rev"><h3>${i + 1}. ${q.type}: <span class="${ok ? 'yes' : 'no'}">${ok ? 'right' : a === null ? `no answer, it was ${L[q.ans]}` : `you chose ${L[a]}, it was ${L[q.ans]}`}</span></h3><p>${q.prompt}</p><div class="stim">${stim(q.stim)}</div><div class="opts ${kindOf(q)}" style="--n:${q.opts.length}">${q.opts.map((o, j) => `<div class="opt${j === q.ans ? ' right' : j === a ? ' mine' : ''}"><span class="dot">${L[j]}</span>${opt(o)}</div>`).join('')}</div><p class="why">${why(q)}</p></article>`; }).join('') || '<p>Nothing missed. Every answer is right.</p>';
+      flt.innerHTML = [['miss', `${W.miss} (${miss.length})`], ['all', `${W.all} (${k.q.length})`]].map(([v, t]) => `<button class="pick" data-f="${v}" aria-pressed="${v === f}">${t}</button>`).join('');
+      list.innerHTML = (f === 'miss' ? miss : k.q.map((_, i) => i)).map(i => { const q = k.q[i], a = k.a[i], ok = a === q.ans; return `<article class="rev"><h3>${i + 1}. ${W.type(q.type)}: <span class="${ok ? 'yes' : 'no'}">${ok ? W.right : a === null ? W.none(L[q.ans]) : W.wrong(L[a], L[q.ans])}</span></h3><p>${q.prompt}</p><div class="stim">${stim(q.stim)}</div><div class="opts ${kindOf(q)}" style="--n:${q.opts.length}">${q.opts.map((o, j) => `<div class="opt${j === q.ans ? ' right' : j === a ? ' mine' : ''}"><span class="dot">${L[j]}</span>${opt(o)}</div>`).join('')}</div><p class="why">${why(q)}</p></article>`; }).join('') || `<p>${W.clean}</p>`;
     };
-    $('flt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { f = b.dataset.f; draw(); } };
-    $('again').onclick = () => { set.who = r.who; set.bat = r.bat; save('set', set); begin(); }; $('back').onclick = home; draw(); page('result'); net();
+    flt.onclick = e => { const b = e.target.closest('[data-f]'); if (b) { f = b.dataset.f; draw(); } }; draw();
   }
 
   /* ---------- Family store: results are sent by themselves and tried again later if offline ---------- */
-  let cloud = [], state = 'local';
-  const code = () => load('family', ''), call = (o = {}) => fetch(SYNC, { ...o, headers: { 'x-family': code(), 'content-type': 'application/json' } });
+  let cloud = [], state = 'local', rich = false; const told = new Set();
+  const code = () => load('family', ''), call = (o = {}, at = '') => fetch(SYNC + at, { ...o, headers: { 'x-family': code(), 'content-type': 'application/json' } });
   /* Deleting overwrites the stored result with an empty one under the same id. The empty one stays,
      so every device learns that the result is gone and none sends it again. */
   const GONE = '__deleted__', gone = () => new Set([...load('gone', []), ...cloud.filter(r => r.who === GONE).map(r => r.id)]);
@@ -109,7 +113,16 @@
   async function push() {
     if (!SYNC || !code()) { state = 'local'; return net(); }
     await pull(); if (state !== 'live') return net(); tidy();
-    for (const r of waiting()) { try { const x = await call({ method: 'POST', body: JSON.stringify(r) }); if (x.ok) save('sent', [...load('sent', []), r.id]); } catch { state = 'off'; break; } }
+    /* A result goes with its questions and answers. Older results whose questions are still on this computer are filled in. */
+    const wait = new Set(waiting().map(r => r.id)), has = new Set(cloud.filter(r => r.d).map(r => r.id)), K = new Map(rich ? load('kept', []).map(k => [k.id, k]) : []);
+    for (const r of load('results', [])) {
+      const k = K.get(r.id), more = k && !has.has(r.id) && !told.has(r.id); if (!wait.has(r.id) && !more) continue;
+      try {
+        let x = await call({ method: 'POST', body: JSON.stringify(more ? { ...r, d: { q: k.q, a: k.a } } : r) }); if (x.ok && more) told.add(r.id);
+        if (!x.ok && more && wait.has(r.id)) x = await call({ method: 'POST', body: JSON.stringify(r) });
+        if (x.ok && wait.has(r.id)) save('sent', [...load('sent', []), r.id]);
+      } catch { state = 'off'; break; }
+    }
     net();
   }
   /* Tell the child (and a parent looking on) whether scores leave this computer. */
@@ -121,7 +134,7 @@
       : [n ? `${few} waiting to be sent. Nothing is lost.` : 'The parents’ page cannot be reached right now. Scores are kept here.', '부모님: 인터넷이 연결되면 저절로 올라가요. 계속 이러면 이 컴퓨터에서 결과 저장소가 막혀 있을 수 있어요.'];
     for (const p of document.querySelectorAll('.net')) { p.hidden = !t; p.classList.toggle('warn', !!t && !!t[1]); p.innerHTML = t ? t[0] + (t[1] ? `<br><span lang="ko">${t[1]}</span>` : '') : ''; }
   }
-  async function pull() { try { const x = await call(); state = x.ok ? 'live' : x.status === 401 ? 'code' : 'off'; if (x.ok) cloud = (await x.json()).filter(r => r && BAT[r.bat] && LVL[r.lvl] && Array.isArray(r.by)); } catch { state = 'off'; } }
+  async function pull() { try { const x = await call(); state = x.ok ? 'live' : x.status === 401 ? 'code' : 'off'; rich = x.headers.get('x-detail') === '1'; if (x.ok) cloud = (await x.json()).filter(r => r && BAT[r.bat] && LVL[r.lvl] && Array.isArray(r.by)); } catch { state = 'off'; } }
   async function erase(list) {
     for (const r of list) {
       if (SYNC && code()) { try { const x = await call({ method: 'POST', body: JSON.stringify({ id: r.id, at: r.at, who: GONE, bat: r.bat, lvl: r.lvl, n: 1, ok: 0, secs: 0, limit: 0, by: [] }) }); if (!x.ok) return false; } catch { return false; } }
@@ -133,6 +146,8 @@
   /* ---------- Parents' dashboard (in Korean) ---------- */
   const day = t => new Date(t).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
   const mayErase = () => !SYNC || !code() || load('parent', false);
+  const canSee = r => r.d || load('kept', []).some(k => k.id === r.id);
+  const every = () => { const g = gone(); return [...new Map([...load('results', []), ...cloud].map(r => [r.id, r])).values()].filter(r => !g.has(r.id)); };
   function board(R, note) {
     R = oneName(R);
     const kids = [...new Set(R.map(r => r.who))].sort();
@@ -142,9 +157,10 @@
       const ty = Object.keys(BAT).flatMap(b => Engine.BATTERY[b].map((t, i) => [KO[t], M.filter(r => r.bat === b).slice(-3).reduce((s, r) => [s[0] + r.by[i][0], s[1] + r.by[i][1]], [0, 0])])).filter(x => x[1][1]).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1]);
       return `<section class="kid"><h2>${esc(w)}</h2><div class="trio">${Object.keys(BAT).map(b => { const x = M.filter(r => r.bat === b), a = av(b); return `<div class="${top.includes(b) ? 'top' : ''}"><h3>${BAT[b][2]} ${top.includes(b) ? '<span class="tag">강한 영역</span>' : ''}</h3><div class="n">${a === null ? '–' : a.toFixed(0) + '%'}</div><div class="bars" role="img" aria-label="${BAT[b][2]} 정답률 변화">${x.slice(-10).map(r => `<i style="height:${Math.max(3, pct(r))}%" title="${day(r.at)} ${r.ok}/${r.n}"></i>`).join('')}</div><div class="sm">${x.length ? `최근 ${x.at(-1).ok} / ${x.at(-1).n}, 모두 ${x.length}회` : '아직 본 시험이 없어요'}</div></div>`; }).join('')}</div>
       <h2 style="margin-top:28px">유형별 정답 (약한 순서)</h2>${ty.map(x => bar(...x)).join('')}
-      <h2 style="margin-top:28px">최근 시험</h2><table><thead><tr><th>날짜</th><th>영역</th><th>난이도</th><th>점수</th><th>걸린 시간</th>${mayErase() ? '<th><span class="vh">지우기</span></th>' : ''}</tr></thead><tbody>${M.slice(-10).reverse().map(r => `<tr><td>${day(r.at)}</td><td>${BAT[r.bat][2]}</td><td>${LVL[r.lvl][2]}</td><td><b>${r.ok} / ${r.n}</b></td><td>${Math.max(1, Math.round(r.secs / 60))}분</td>${mayErase() ? `<td class="x"><button class="del" data-id="${r.id}" aria-label="${day(r.at)} ${BAT[r.bat][2]} 기록 지우기">지우기</button></td>` : ''}</tr>`).join('')}</tbody></table>${mayErase() ? `<p style="margin-top:14px"><button class="del" data-kid="${kids.indexOf(w)}">${esc(w)} 기록 모두 지우기 (${M.length}개)</button></p>` : ''}</section>`; }).join('') || '<p>아직 끝낸 시험이 없어요. 아이가 시험을 끝내면 여기에 나타나요.</p>'}
+      <h2 style="margin-top:28px">최근 시험</h2><table><thead><tr><th>날짜</th><th>영역</th><th>난이도</th><th>점수</th><th>걸린 시간</th>${mayErase() ? '<th><span class="vh">지우기</span></th>' : ''}</tr></thead><tbody>${M.slice(-10).reverse().map(r => `<tr><td>${day(r.at)}</td><td>${BAT[r.bat][2]}</td><td>${LVL[r.lvl][2]}</td><td><b>${r.ok} / ${r.n}</b>${canSee(r) ? `<button class="see" data-see="${r.id}" aria-label="${day(r.at)} ${BAT[r.bat][2]} 문제 보기">문제 보기</button>` : ''}</td><td>${Math.max(1, Math.round(r.secs / 60))}분</td>${mayErase() ? `<td class="x"><button class="del" data-id="${r.id}" aria-label="${day(r.at)} ${BAT[r.bat][2]} 기록 지우기">지우기</button></td>` : ''}</tr>`).join('')}</tbody></table>${rich && M.slice(-10).some(r => !canSee(r)) ? '<p class="sm">“문제 보기”가 없는 시험은 아이 크롬북에서 연습 페이지를 한 번 열면 올라와요. 그 크롬북에서 본 최근 8개까지 돼요.</p>' : ''}${mayErase() ? `<p style="margin-top:14px"><button class="del" data-kid="${kids.indexOf(w)}">${esc(w)} 기록 모두 지우기 (${M.length}개)</button></p>` : ''}</section>`; }).join('') || '<p>아직 끝낸 시험이 없어요. 아이가 시험을 끝내면 여기에 나타나요.</p>'}
     <p class="sm">큰 숫자는 영역별 최근 3회 정답률이에요. 학교에서 말하는 97은 보통 백분위(또래 중 상위 3%)라서 정답률과는 다른 숫자예요. 이 연습 시험으로는 백분위를 알 수 없어요.${mayErase() ? '' : ' 기록 지우기는 부모용 링크를 연 기기에서만 할 수 있어요.'}</p></div>`;
     for (const b of $('parents').querySelectorAll('.del')) b.onclick = () => sure(b.dataset.id ? R.filter(r => r.id === b.dataset.id) : R.filter(r => r.who === kids[b.dataset.kid]));
+    for (const b of $('parents').querySelectorAll('.see')) b.onclick = () => { location.hash = '#test-' + b.dataset.see; };
     $('ph').onclick = () => { location.hash = ''; }; $('re').onclick = parents;
   }
   function sure(list) {
@@ -155,15 +171,28 @@
     document.body.append(box); no.focus();
   }
   async function parents() {
-    page('parents'); const all = () => { const g = gone(); return [...new Map([...cloud, ...load('results', [])].map(r => [r.id, r])).values()].filter(r => !g.has(r.id)); };
+    page('parents');
     const N = { local: '이 기기에서 본 시험 결과예요.', live: '모든 기기의 결과가 자동으로 모여요.', code: '가족 링크가 맞지 않아요. 받은 링크를 다시 열어 주세요. 지금은 이 기기의 결과만 보여요.', off: '인터넷 연결이 안 돼서 이 기기의 결과만 보여요.' };
-    if (!SYNC || !code()) return board(all(), N.local); board(all(), '결과를 불러오는 중이에요.'); await push(); if (!$('parents').hidden) board(all(), N[state]);
+    if (!SYNC || !code()) return board(every(), N.local); board(every(), '결과를 불러오는 중이에요.'); await push(); if (!$('parents').hidden && location.hash === '#parents') board(every(), N[state]);
+  }
+
+  /* One finished test for parents: every question, the child's answer, the right one and why. */
+  async function look(id) {
+    const here = () => location.hash === '#test-' + id, box = $('parents');
+    const top = (h, p) => `<header class="score"><div class="in">${h}</div></header><div class="pg"><div class="acts"><button class="plain" id="up">결과 목록으로</button></div>${p}</div>`;
+    const put = (h, p) => { box.innerHTML = top(h, p); $('up').onclick = () => { location.hash = '#parents'; }; };
+    page('parents'); put('<b>문제를 불러오는 중이에요.</b>', ''); if (!every().some(r => r.id === id)) await push(); if (!here()) return;
+    const r = oneName(every()).find(r => r.id === id); let k = load('kept', []).find(k => k.id === id);
+    if (r && !k && code()) try { const x = await call({}, `?test=${r.at}:${id}`); if (x.ok) k = JSON.parse(await x.text(), (_, v) => typeof v === 'string' ? v.replace(/[<>]/g, '').replace(/"/g, '”') : v); } catch { }
+    if (!here()) return; if (!r || !k) return put('<b>이 시험의 문제를 불러오지 못했어요.</b>', '<p>인터넷 연결을 확인하고 목록에서 다시 눌러 주세요.</p>');
+    put(`<div><div class="big">${r.ok}<small> / ${r.n}</small></div><b>정답률 ${pct(r)}%</b></div><div><p><b>${esc(r.who)}, ${BAT[r.bat][2]}, ${LVL[r.lvl][2]}</b><br>${day(r.at)}, ${mmss(r.secs)} 걸림</p>${Engine.BATTERY[r.bat].map((t, i) => bar(KO[t], r.by[i])).join('')}</div>`, '<div class="seg" style="margin-bottom:18px"></div><div></div>');
+    const flt = box.querySelector('.seg'); review(flt, flt.nextElementSibling, k, KR);
   }
 
   /* One family link sets up a device: …/#family-CODE for the children, …/#parents-CODE for parents. */
   function route() {
     const m = location.hash.match(/^#(family|parents)-([\w-]{8,64})$/); if (m) { save('family', m[2]); if (m[1] === 'parents') save('parent', true); try { history.replaceState(null, '', m[1] === 'parents' ? '#parents' : location.pathname); } catch { } }
-    if (m ? m[1] === 'parents' : location.hash === '#parents') parents(); else { const now = load('now', null); if (now && !T) T = now; T ? open() : home(); }
+    const one = location.hash.match(/^#test-([a-z0-9]{6,24})$/); if (one) look(one[1]); else if (m ? m[1] === 'parents' : location.hash === '#parents') parents(); else { const now = load('now', null); if (now && !T) T = now; T ? open() : home(); }
   }
   $('bubbles').innerHTML = [2, 0, 4, 1].map((a, r) => `<text x="6" y="${40 + r * 46}" font-size="20" font-weight="700" fill="#1d1b2e">${r + 1}</text>` + [0, 1, 2, 3, 4].map(c => `<circle cx="${54 + c * 50}" cy="${33 + r * 46}" r="17" fill="${c === a ? '#22222e' : '#fff'}" stroke="#b3152b" stroke-width="2.5"/>` + (c === a ? '' : `<text x="${54 + c * 50}" y="${39 + r * 46}" text-anchor="middle" font-size="16" fill="#b3152b">${L[c]}</text>`)).join('')).join('');
   addEventListener('hashchange', () => { route(); push(); }); addEventListener('online', push); document.addEventListener('visibilitychange', () => { if (!document.hidden && waiting().length) push(); }); route(); push();
